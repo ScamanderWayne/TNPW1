@@ -1,0 +1,14 @@
+title: TeXplore
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů
+baseurl: ""  # Pokud je web v subadresáři, např. "/texplore"
+url: ""      # Vaše doména (nechte prázdné pro localhost)
+permalink: /:title/
+
+# Nastavení pro Jekyll
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Data
+data_dir: _data

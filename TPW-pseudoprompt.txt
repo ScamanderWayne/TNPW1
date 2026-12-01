@@ -1,0 +1,142 @@
+1. Zadání projektu
+Název projektu
+
+Komponentový SSG Web
+Cíl projektu
+
+Cílem projektu je ověřit schopnost studenta samostatně navrhnout a implementovat moderní webové rozhraní na základě požadavků zadavatele s důrazem na komponentový přístup.
+
+Student prokáže praktickou znalost standardních postupů vývoje webu: tvorbu sémantického HTML5 kódu, responzivní design (Mobile-First), organizaci stylů pomocí CSS tokenů, kaskádových vrstev (@layer) a BEM metodiky.
+
+Součástí cíle je také ověření základní schopnosti práce se Static Site Generatorem (SSG), a to konkrétně skládání stránek ze znovupoužitelných komponent a propojování šablon se strukturovanými JSON daty.
+
+Požadavky na vypracování
+Zadání a popis úlohy
+
+Každý student si volí vlastní téma statického webu zaměřeného na prezentaci strukturovaného obsahu (např. odborný magazín, dokumentační wiki, vzdělávací portál, katalog kurzů apod.).
+
+Projekt bude zpracován v prostředí zvoleného SSG nástroje a bude respektovat níže uvedené požadavky na strukturu, responzivitu, přístupnost a architekturu kódu.
+
+Součástí projektu je i dokumentace (šablona .docx soubor přiložený zvlášť)
+
+Technologické vymezení
+Obecná pravidla pro výběr technologií
+
+Co obecně NELZE: Výsledný projekt nesmí být koncipován jako Single Page Application (SPA), kde se veškerý obsah generuje až na klientovi přes JavaScript, ani jako aplikace vyžadující pro svůj chod serverový runtime (SSR – Server-Side Rendering). Výstupem projektu musí být vždy předgenerovaný statický web (Static Site Generation / SSG nebo Multi-Page HTML).
+
+Co obecně LZE: Libovolný nástroj, šablonovací systém nebo SSG generátor (např. Astro, Eleventy, Hugo, Vite MPA, Jekyll), který dokáže vygenerovat čisté, sémantické a přístupné statické HTML/CSS stránky skládané z komponent.
+
+Neuvedené technologie: Pokud student plánuje použít jakoukoliv jinou technologii, framework nebo build tool, který není výslovně uveden v seznamu doporučených ani zakázaných technologií, je povinností studenta tuto volbu předem konzultovat s vyučujícím. Požadavky na projekt mohou být v takovém případě individuálně upraveny tak, aby odpovídaly zvolenému nástroji, ale zároveň plně zachovaly hlavní cíl projektu.
+VARIANTA A: Standardní Tech-Stack (Doporučená)
+
+Tato varianta staví na moderních nativních webových standardech a čistém zápisu stylů.
+Doporučené technologie
+
+    Framework / SSG: Astro (případně Eleventy, Hugo, Vite MPA).
+    Jazyky & Styly: HTML5, CSS3, moderní Vanilla JavaScript (ES6+). 
+    CSS nástroje: Native CSS Variables (:root), Native CSS Layers (@layer), Native Container Queries (@container).
+    Data: Lokální JSON soubory pro strukturovaný obsah. 
+
+Zakázané technologie pro Variantu A
+
+    CSS Frameworky: Tailwind CSS, Bootstrap, Bulma atd. (cílem je ověřit psaní vlastního CSS, BEM a CSS vrstev). 
+    Klientské JS Frameworky jako SPA: React, Vue, Svelte jako primární rendering engine. 
+    CSS Preprocesory: Sass, SCSS, Less. 
+
+Požadavky na projekt (Varianta A)
+
+    Komponenty a variabilita: Vytvoření minimálně 5 samostatných, opakovaně použitelných UI komponent s využitím modifikátorů (např. karta obsahu, tlačítko, hero banner, akordeon, navigace). 
+    Datová vrstva: Načítání dynamického obsahu ze strukturovaného .json souboru do komponent přes props / šablonovací logiku.
+    CSS Architektura:
+        Využití kaskádových vrstev (@layer reset, tokens, base, components, utilities;).
+        Definice CSS proměnných / Design Tokens v :root pro barvy, typografii a mezery.
+        Důsledné dodržení BEM metodiky pro pojmenování tříd.
+    Layout a Responzivita:
+        Mobilní navigace (rozbalovací/hamburger). 
+        Využití CSS Flexboxu a CSS Gridu pro rozvržení stránek.
+        Aplikace CSS Container Queries (@container) alespoň u jedné hlavní komponenty.
+    Kvalita a Přístupnost:
+        Sémantický HTML5 kód (<main>, <article>, <header>, <nav>, <details>).
+        Dodržení přístupnosti (viditelný :focus-visible, kontrast barev, atributy alt a ARIA).
+        Kód bez kritických chyb ve W3C validátorech.
+
+(pravidla pro variantu B nesdílím, protože po tobě budu chtít jenom variantu A)
+
+Validace na W3C je nutná, ale nekontroluje sémantiku, proto by dokument složený výhradně z <div> komponent prošel, i když je to špatně.
+Text odkazů musí dávat smysl i bez kontextu, protože uživatel čtečky si mnohdy nechává přečíst jen seznam odkazů na stránce.
+Používat selektory tříd pro komponenty, ne selektory ID. Minimální konstrast pro běžný text je 4,5:1, velký text a netextovým prvkům stačí 3:1
+Barvy by se měly zadávat jako tokeny na kořenovém prvku :root, --color-primary, --color-error, etc. etc.
+
+Změna hodnot tokenů pro dark mode. (Pokud chceme styly přepínat, nedáváme ligtmode a darkmode do jiných stylesheetů, jenom nastavíme druhou variantu tokenů, nastavíme @media (prefers-color-scheme:) a tak dále)
+
+použití tokenů mezer --space-2xs: 0.25rem až --space-2xl: 3rem. calc() umí s tokeny volající se přes var() počítat, lzou tedy odvodit varianty tokenů
+
+globální token nese surovou hodnotu, --blue-600: #2563eb
+sémantický token nese význam, odkazuje na globální token, --color-action: var(--blue-600)
+komponentový token nese použití, odkazuje na sémantický, --button-bg: var(--color-action)
+
+Pro projekt stačí 6 až 8 barev tokenů (barvy si případně vyberu sám, jen připrav tokeny), 5stupňová škála mezer, 4 velikosti písma (nadpisy, texty), 2 tučnosti, 2 parametry zaoblení, 2 stíny
+
+Tokeny se přidávají jen pro hodnoty opakující se 3x a více.
+
+prvek <form> sdružuje pole, která se odesílají společně, atribut action říká kam, method jak. i když ve statickém projektu formulář neodesíláme na server, tak formulář používáme jako zkoušku pro studenty)
+
+Nepoužívat prvek reset. Používat button nežli input. Text pojmenovává akci "zavřít okno" je lepší než jenom "zavřít" a to je lepší než například pouze "OK". Nezakazujte tlačítko odeslat, místo toho po nesprávném odeslání upozorněte uživatele na chyby. Přesunte se na chyby skrz zaměření. :focus-visible alespoň 2px, Cílová plocha musí mít alespoˇ24x24px, ale při nejlepším 44x44px
+
+:invalid vždy nahraďte :user-invalid. formulář postavený na <div> se nikdy nestane zcela přístupným, používejte prvku k formulářům určené.
+
+Stránku musíme stylizovat i pro mobily, tam místo 100vh používáme 100svh nebo 100dvh.
+
+Obrázky se dávají do wrapperů. Pět zásad designu: kontrast, zarovnání, blízkost, rytmus, opakování.
+
+Definovat mřížku s pomocí grid-template-columns a grid-template-rows, repeat(auto-fit, minmax()) vytvoří responzivní kolekci bez dotazu na médium
+
+Pořadí vrstev reset < (tokens) < base < components < utilities < themes
+utility jsou až za komonentami, utilita, kterou by komponenta přebila, je k ničemu
+pořadí vrstev určuje jediná řádka na začátku stylopisu, která pořadí určuje
+!important pořadá převrací, !important z první vrstvy přebije i !important z vrstvy poslední
+V projektu tedy !important nepoužíváme
+
+Každý vrstva dostane vlastní soubor, stylopis je pouze skládá
+@layer reset, tokens, base, components, utilities;
+@import url("layers/reset.css") layer(reset);
+@import url("layers/tokens.css") layer(tokens);
+@import url("layers/base.css") layer(base);
+@import url("components/card.css") layer(components);
+@import url("components/button.css") layer(components);
+@import url("layers/utilites.css") layer(utilities);
+
+Pojmenovávání tříd podle BEM
+block__element--modifier
+4 pravidla: element se nezanořuje, modifikátor se používá spolu s blokem/elementem ne místo něj, kde je element tam je nová komponenta, stav není modifikátor
+
+responzivita
+systém definuje hranice
+layout reaguje na šířku
+komponenta přizpůsobuje své části
+obsah může mít různé varianty (zkrácený text, menší obrázek, alternativní video, etc.)
+
+přístup mobile first
+zapsat hodnotu přímo s komentářem odkazujícím na token, pro projekt této velikosti dostačující, případně úplně vynechat a nahradit za minmax() s auto-fit	, clamp() nebo dotaz na kontejner
+
+hodnota tokenu lze měnit
+:root { --space-m: 2rem; }
+@media (min-width: 48rem) {
+	:root { --space-m: 4rem; }
+}
+
+Nejlepší breakpoint je ten, co jsme nemuseli napsat a nahradili jej za minmax(), clamp() a nebo @container
+
+Na webu mají být interaktivní prvky, menu, formulář, tlačítka nebo komponenty které mění vzhled podle akcí uživatele. HTML poskytuje stav, CSS vzhled a JS dynamické reakce
+
+Události se dělí na uživatelské (click, input, keydown) a sysémové (DOMContentLoaded, scroll, resize)
+
+Kvůli zákazu SPA se vždy ptáme takto: zvládne to HTML samo? Pokud ne, přidáme CSS, pokud ne, teprve šaháme po JS a i tam se ujišťujeme, zda danou funkci stránka vlastně potřebuje, tvoříme statický web u kterého nám jde o čitelnost a uživatelskou příjemnost
+
+<details> a <summary> jsou využitelné HTML prvky. checkbox zvládá rozbalitelné hamburger menu. CSS může reagovat na stav :checked i bez zásahu JS.
+
+<dialog> je dalším interaktivním HTML prvkem, metoda showModal() otevře dialog jako modální, modální okno nestavíme z <div>ů!
+
+vždy dávat vizuální zpětnou vazvu; kombinovat HTML stav a CSS pseudoselektory pro jednoduché selektory; JS použít tam, kde je vyžadována dynamická změna obsahu; strukturovat kód komponentně
+
+<details>, <dialog> a nebo :has() umí víc, než si myslíte a nahradí značnou část kódu.
