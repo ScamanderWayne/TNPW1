@@ -1,0 +1,7 @@
+<!-- Button – BEM komponenta s variantami -->
+<a 
+  class="button{% if include.variant %} button--{{ include.variant }}{% endif %}{% if include.size %} button--{{ include.size }}{% endif %}" 
+  href="{{ include.url | default: '#' }}"
+>
+  {{ include.text }}
+</a>

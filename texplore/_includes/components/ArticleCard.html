@@ -1,0 +1,25 @@
+<!-- ArticleCard – BEM komponenta s variantami -->
+<article class="card{% if include.isFeatured %} card--featured{% endif %}{% if include.variant == 'compact' %} card--compact{% endif %}">
+  {% if include.image %}
+  <div class="card__image-wrapper">
+    <img class="card__image" src="{{ include.image }}" alt="" loading="lazy">
+  </div>
+  {% endif %}
+  <div class="card__content">
+    {% if include.category %}
+    <span class="card__tag">{{ include.category }}</span>
+    {% endif %}
+    <h3 class="card__title">
+      <a href="{{ include.url }}">{{ include.title }}</a>
+    </h3>
+    {% if include.excerpt %}
+    <p class="card__excerpt">{{ include.excerpt }}</p>
+    {% endif %}
+    {% if include.date or include.author %}
+    <div class="card__meta">
+      {% if include.date %}<time datetime="{{ include.date }}">{{ include.date | date: "%d. %m. %Y" }}</time>{% endif %}
+      {% if include.author %}<span>{{ include.author }}</span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</article>

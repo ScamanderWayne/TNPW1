@@ -1,0 +1,13 @@
+/* Hlavní stylopis TeXplore */
+@layer reset, tokens, base, components, utilities;
+
+@import url("layers/reset.css") layer(reset);
+@import url("layers/tokens.css") layer(tokens);
+@import url("layers/base.css") layer(base);
+@import url("components/button.css") layer(components);
+@import url("components/card.css") layer(components);
+@import url("components/header.css") layer(components);
+@import url("components/hero.css") layer(components);
+@import url("components/faq.css") layer(components);
+@import url("components/form.css") layer(components);
+@import url("layers/utilities.css") layer(utilities);

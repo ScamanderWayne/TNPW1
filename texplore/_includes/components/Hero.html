@@ -1,9 +1,19 @@
-<section class="hero">
+<!-- Hero – BEM komponenta s variantami -->
+<section class="hero{% if include.variant %} hero--{{ include.variant }}{% endif %}">
   <div class="hero__container">
-    <h1 class="hero__title">{{ include.title }}</h1>
-    <p class="hero__subtitle">{{ include.subtitle }}</p>
-    <a href="{{ include.cta_link }}" class="hero__cta-button">
-      {{ include.cta_text }}
-    </a>
+    <div class="hero__content">
+      <h1 class="hero__title">{{ include.title }}</h1>
+      {% if include.subtitle %}
+      <p class="hero__subtitle">{{ include.subtitle }}</p>
+      {% endif %}
+      {% if include.cta_text %}
+      <div class="hero__actions">
+        {% include components/Button.html text=include.cta_text url=include.cta_url variant="large" %}
+        {% if include.cta_secondary_text %}
+        {% include components/Button.html text=include.cta_secondary_text url=include.cta_secondary_url variant="secondary" %}
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>

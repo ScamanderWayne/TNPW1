@@ -1,14 +1,13 @@
 title: TeXplore
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů
-baseurl: ""  # Pokud je web v subadresáři, např. "/texplore"
-url: ""      # Vaše doména (nechte prázdné pro localhost)
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+author: Libor Halík
+baseurl: ""
+url: ""
 permalink: /:title/
 
-# Nastavení pro Jekyll
-theme: jekyll-theme-minimal
+# Jekyll nastavení
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Data
 data_dir: _data

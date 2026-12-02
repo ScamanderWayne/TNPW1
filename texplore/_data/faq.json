@@ -1,0 +1,22 @@
+[
+  {
+    "id": "co-je-latex",
+    "question": "Co je LaTeX a proč ho používat?",
+    "answer": "LaTeX je profesionální sázecí systém, který odděluje obsah od formátování. Je ideální pro vědecké práce, diplomové práce, knihy a dokumenty, kde záleží na typografické kvalitě."
+  },
+  {
+    "id": "jak-zacit",
+    "question": "Jak mohu začít s LaTeXem?",
+    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pokud chcete lokální instalaci, nainstalujte si TeX Live (Windows, Linux) nebo MacTeX (Mac)."
+  },
+  {
+    "id": "zdroje-ai",
+    "question": "Proč některé články píše AI?",
+    "answer": "Články v kategoriích Editory a Tvorba dokumentů jsou z většiny generovány umělou inteligencí. Cílem je rychle pokrýt základní témata, zatímco osobní zkušenosti a návody píšu sám."
+  },
+  {
+    "id": "kontakt",
+    "question": "Jak mohu kontaktovat autora?",
+    "answer": "Použijte kontaktní formulář na stránce O projektu nebo mě najdete na GitHubu. Rád přijímám zpětnou vazbu i nápady na nové tutoriály."
+  }
+]

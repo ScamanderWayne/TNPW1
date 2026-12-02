@@ -1,0 +1,13 @@
+title: TeXplore
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+author: Libor Halík
+baseurl: ""
+url: ""
+permalink: /:title/
+
+# Jekyll nastavení
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+data_dir: _data

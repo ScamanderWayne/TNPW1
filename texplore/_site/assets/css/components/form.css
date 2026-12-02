@@ -1,0 +1,104 @@
+/* Form – @layer components */
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 32rem;
+  }
+
+  .form__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .form__label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+  }
+
+  .form__label-required::after {
+    content: " *";
+    color: var(--color-error);
+  }
+
+  .form__input,
+  .form__textarea,
+  .form__select {
+    padding: var(--space-sm) var(--space-m);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    min-height: 44px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form__input:focus,
+  .form__textarea:focus,
+  .form__select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  }
+
+  .form__input:user-invalid,
+  .form__textarea:user-invalid,
+  .form__select:user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .form__input:user-invalid:focus,
+  .form__textarea:user-invalid:focus,
+  .form__select:user-invalid:focus {
+    box-shadow: 0 0 0 3px rgb(239 68 68 / 0.2);
+  }
+
+  .form__error {
+    display: none;
+    font-size: var(--fs-sm);
+    color: var(--color-error);
+  }
+
+  .form__input:user-invalid + .form__error,
+  .form__textarea:user-invalid + .form__error,
+  .form__select:user-invalid + .form__error {
+    display: block;
+  }
+
+  .form__hint {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+  }
+
+  .form__checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .form__checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .form__checkbox-label {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+}
