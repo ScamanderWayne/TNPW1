@@ -1,8 +1,8 @@
 title: TeXplore
 description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
 author: Libor Halík
-baseurl: ""
-url: ""
+baseurl: "/TNPW1"
+url: "https://scamanderwayne.github.io"
 permalink: /:title/
 
 # Jekyll nastavení
