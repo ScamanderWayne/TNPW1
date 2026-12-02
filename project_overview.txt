@@ -23,7 +23,7 @@ texplore
 │       └── main.js
 ├── .bundle
 │   └── config
-├── config.yml
+├── _config.yml
 ├── _data
 │   ├── articles.json
 │   ├── faq.json
@@ -78,35 +78,23 @@ texplore
 │   │   │   └── styles.css
 │   │   └── js
 │   │       └── main.js
-│   ├── config.yml
-│   ├── faq.html
+│   ├── faq
+│   │   └── index.html
 │   ├── index.html
-│   ├── o-projektu.html
-│   ├── tutoriály.html
-│   └── ukázky.html
+│   ├── o-projektu
+│   │   └── index.html
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── tutoriály
+│   │   └── index.html
+│   └── ukázky
+│       └── index.html
 ├── tutoriály.md
 └── ukázky.md
 
-29 directories, 55 files
+33 directories, 56 files
 
 Obsah souborů:
-
-Soubor: texplore/config.yml
----
-title: TeXplore
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
-author: Libor Halík
-baseurl: ""
-url: ""
-permalink: /:title/
-
-# Jekyll nastavení
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-data_dir: _data
----
 
 Soubor: texplore/_data/articles.json
 ---
@@ -1704,7 +1692,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  jekyll
+  jekyll (~> 4.3)
   jekyll-seo-tag
   jekyll-sitemap
 
@@ -1794,7 +1782,7 @@ Soubor: texplore/.jekyll-cache/.gitignore
 
 Soubor: texplore/.jekyll-cache/Jekyll/Cache/Jekyll--Cache/b7/9606fb3afea5bd1609ed40b622142f1c98125abcfe89a76a661b0e8e343910
 ---
-I"�{"source" => "/home/scamander/Documents/GitHub/TNPW1/texplore", "destination" => "/home/scamander/Documents/GitHub/TNPW1/texplore/_site", "collections_dir" => "", "cache_dir" => ".jekyll-cache", "plugins_dir" => "_plugins", "layouts_dir" => "_layouts", "data_dir" => "_data", "includes_dir" => "_includes", "collections" => {"posts" => {"output" => true, "permalink" => "/:categories/:year/:month/:day/:title:output_ext"}}, "safe" => false, "include" => [".htaccess"], "exclude" => [".sass-cache", ".jekyll-cache", "gemfiles", "Gemfile", "Gemfile.lock", "node_modules", "vendor/bundle/", "vendor/cache/", "vendor/gems/", "vendor/ruby/"], "keep_files" => [".git", ".svn"], "encoding" => "utf-8", "markdown_ext" => "markdown,mkdown,mkdn,mkd,md", "strict_front_matter" => false, "show_drafts" => nil, "limit_posts" => 0, "future" => false, "unpublished" => false, "whitelist" => [], "plugins" => [], "markdown" => "kramdown", "highlighter" => "rouge", "lsi" => false, "excerpt_separator" => "\n\n", "incremental" => false, "detach" => false, "port" => "4000", "host" => "127.0.0.1", "baseurl" => nil, "show_dir_listing" => false, "permalink" => "date", "paginate_path" => "/page:num", "timezone" => nil, "quiet" => false, "verbose" => false, "defaults" => [], "liquid" => {"error_mode" => "warn", "strict_filters" => false, "strict_variables" => false}, "kramdown" => {"auto_ids" => true, "toc_levels" => [1, 2, 3, 4, 5, 6], "entity_output" => "as_char", "smart_quotes" => "lsquo,rsquo,ldquo,rdquo", "input" => "GFM", "hard_wrap" => false, "guess_lang" => true, "footnote_nr" => 1, "show_warnings" => false}, "livereload" => true, "serving" => true, "watch" => true, "url" => "http://localhost:4000"}:ET
+I"�{"source" => "/home/scamander/Documents/GitHub/TNPW1/texplore", "destination" => "/home/scamander/Documents/GitHub/TNPW1/texplore/_site", "collections_dir" => "", "cache_dir" => ".jekyll-cache", "plugins_dir" => "_plugins", "layouts_dir" => "_layouts", "data_dir" => "_data", "includes_dir" => "_includes", "collections" => {"posts" => {"output" => true, "permalink" => "/:title/"}}, "safe" => false, "include" => [".htaccess"], "exclude" => [".sass-cache", ".jekyll-cache", "gemfiles", "Gemfile", "Gemfile.lock", "node_modules", "vendor/bundle/", "vendor/cache/", "vendor/gems/", "vendor/ruby/"], "keep_files" => [".git", ".svn"], "encoding" => "utf-8", "markdown_ext" => "markdown,mkdown,mkdn,mkd,md", "strict_front_matter" => false, "show_drafts" => nil, "limit_posts" => 0, "future" => false, "unpublished" => false, "whitelist" => [], "plugins" => ["jekyll-seo-tag", "jekyll-sitemap"], "markdown" => "kramdown", "highlighter" => "rouge", "lsi" => false, "excerpt_separator" => "\n\n", "incremental" => false, "detach" => false, "port" => "4000", "host" => "127.0.0.1", "baseurl" => "", "show_dir_listing" => false, "permalink" => "/:title/", "paginate_path" => "/page:num", "timezone" => nil, "quiet" => false, "verbose" => false, "defaults" => [], "liquid" => {"error_mode" => "warn", "strict_filters" => false, "strict_variables" => false}, "kramdown" => {"auto_ids" => true, "toc_levels" => [1, 2, 3, 4, 5, 6], "entity_output" => "as_char", "smart_quotes" => "lsquo,rsquo,ldquo,rdquo", "input" => "GFM", "hard_wrap" => false, "guess_lang" => true, "footnote_nr" => 1, "show_warnings" => false, "syntax_highlighter" => "rouge", "syntax_highlighter_opts" => {default_lang: "plaintext", guess_lang: true}, "coderay" => {}}, "title" => "TeXplore", "description" => "Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.", "author" => "Libor Halík", "url" => "http://localhost:4000", "livereload" => true, "serving" => true, "watch" => true}:ET
 ---
 
 Soubor: texplore/.jekyll-cache/Jekyll/Cache/Jekyll--Converters--Markdown/bd/082ddc6ec659efe5af45b041a13df915693c6794b9fcfb844f55944482cf54
@@ -2261,11 +2249,12 @@ Soubor: texplore/_site/index.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.">
   <meta name="color-scheme" content="light dark">
-  <title>Úvod | </title>
+  <title>Úvod | TeXplore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <!-- HeaderNav – BEM komponenta s hamburger menu -->
@@ -3718,7 +3707,7 @@ Soubor: texplore/_site/assets/css/styles.css
 @import url("layers/utilities.css") layer(utilities);
 ---
 
-Soubor: texplore/_site/faq.html
+Soubor: texplore/_site/faq/index.html
 ---
 <!DOCTYPE html>
 <html lang="cs" data-theme="light">
@@ -3727,11 +3716,12 @@ Soubor: texplore/_site/faq.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Často kladené otázky o LaTeXu a projektu TeXplore.">
   <meta name="color-scheme" content="light dark">
-  <title>FAQ | </title>
+  <title>FAQ | TeXplore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <!-- HeaderNav – BEM komponenta s hamburger menu -->
@@ -3965,7 +3955,7 @@ Soubor: texplore/_site/faq.html
 </html>
 ---
 
-Soubor: texplore/_site/o-projektu.html
+Soubor: texplore/_site/o-projektu/index.html
 ---
 <!DOCTYPE html>
 <html lang="cs" data-theme="light">
@@ -3974,11 +3964,12 @@ Soubor: texplore/_site/o-projektu.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Informace o projektu TeXplore a kontakt na autora.">
   <meta name="color-scheme" content="light dark">
-  <title>O projektu | </title>
+  <title>O projektu | TeXplore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <!-- HeaderNav – BEM komponenta s hamburger menu -->
@@ -4217,7 +4208,7 @@ Soubor: texplore/_site/o-projektu.html
 </html>
 ---
 
-Soubor: texplore/_site/tutoriály.html
+Soubor: texplore/_site/tutoriály/index.html
 ---
 <!DOCTYPE html>
 <html lang="cs" data-theme="light">
@@ -4226,11 +4217,12 @@ Soubor: texplore/_site/tutoriály.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Všechny tutoriály a návody k LaTeXu na jednom místě.">
   <meta name="color-scheme" content="light dark">
-  <title>Tutoriály | </title>
+  <title>Tutoriály | TeXplore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <!-- HeaderNav – BEM komponenta s hamburger menu -->
@@ -4501,7 +4493,7 @@ Soubor: texplore/_site/tutoriály.html
 </html>
 ---
 
-Soubor: texplore/_site/ukázky.html
+Soubor: texplore/_site/ukázky/index.html
 ---
 <!DOCTYPE html>
 <html lang="cs" data-theme="light">
@@ -4510,11 +4502,12 @@ Soubor: texplore/_site/ukázky.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ukázkové LaTeX dokumenty a šablony ke stažení.">
   <meta name="color-scheme" content="light dark">
-  <title>Ukázky | </title>
+  <title>Ukázky | TeXplore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   <!-- HeaderNav – BEM komponenta s hamburger menu -->
@@ -4735,21 +4728,33 @@ Soubor: texplore/_site/ukázky.html
 </html>
 ---
 
-Soubor: texplore/_site/config.yml
+Soubor: texplore/_site/sitemap.xml
 ---
-title: TeXplore
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
-author: Libor Halík
-baseurl: ""
-url: ""
-permalink: /:title/
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>http://localhost:4000/faq/</loc>
+</url>
+<url>
+<loc>http://localhost:4000/</loc>
+</url>
+<url>
+<loc>http://localhost:4000/o-projektu/</loc>
+</url>
+<url>
+<loc>http://localhost:4000/tutori%C3%A1ly/</loc>
+</url>
+<url>
+<loc>http://localhost:4000/uk%C3%A1zky/</loc>
+</url>
+</urlset>
 
-# Jekyll nastavení
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
+---
 
-data_dir: _data
+Soubor: texplore/_site/robots.txt
+---
+Sitemap: http://localhost:4000/sitemap.xml
+
 ---
 
 Soubor: texplore/faq.md
@@ -4974,11 +4979,12 @@ Soubor: texplore/_layouts/default.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ page.description | default: site.description }}">
   <meta name="color-scheme" content="light dark">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  <link rel="icon" href="data:,">
 </head>
 <body>
   {% include components/HeaderNav.html %}
@@ -4989,12 +4995,29 @@ Soubor: texplore/_layouts/default.html
 
   <footer class="footer" role="contentinfo">
     <div class="container">
-      <p class="text-center">&copy; {{ site.time | date: '%Y' }} TeXplore – Libor Halík. Všechna práva vyhrazena.</p>
+      <p class="text-center">&copy; 2026 {{ site.title }} – {{ site.author }}. Všechna práva vyhrazena.</p>
     </div>
   </footer>
 
-  <script src="/assets/js/main.js"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>
+---
+
+Soubor: texplore/_config.yml
+---
+title: TeXplore
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+author: Libor Halík
+baseurl: "/TNPW1"
+url: "https://scamanderwayne.github.io"
+permalink: /:title/
+
+# Jekyll nastavení
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+data_dir: _data
 ---
 
