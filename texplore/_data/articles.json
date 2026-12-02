@@ -10,19 +10,9 @@
     "isFeatured": true
   },
   {
-    "id": "o-strance",
-    "title": "O stránce",
-    "excerpt": "Zdravím, tady Wayne. Nejprve bych rád něco osvětlil. Články v kategoriích Editory a Tvorba dokumentů jsou z většiny generovány umělou inteligencí. Nestydím se za využívání AI a už vůbec ne pro psaní generických textů.",
-    "category": "O projektu",
-    "url": "/o-strance",
-    "date": "2025-06-06",
-    "author": "Scamander",
-    "isFeatured": false
-  },
-  {
     "id": "o-mne",
     "title": "O mně",
-    "excerpt": "Servus, tady Scamander. Vlastním jménem Libor Halík. Táhne mi na dvacítku. Příští rok maturuji z ekonomicky zaměřeného oboru. Plánuji pokračovat na vysokou školu.",
+    "excerpt": "Servus, tady Scamander. Vlastním jménem Libor Halík. Táhne mi na dva a dvacítku a toto je projekt na TNPW1 na UHK FIM.",
     "category": "O autorovi",
     "url": "/o-mne",
     "date": "2025-06-06",

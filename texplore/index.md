@@ -5,7 +5,7 @@ description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka
 ---
 
 {% include components/Hero.html 
-   title="WayTeX – Waynův tutoriál k systému LaTeX" 
+   title="TeXplore – Waynův tutoriál k systému LaTeX" 
    subtitle="Moderní návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
    cta_text="Prohlédnout tutoriály"
    cta_url="/tutoriály"
