@@ -1,7 +1,7 @@
 <!-- HeaderNav – BEM komponenta s hamburger menu -->
 <header class="header" role="banner">
   <div class="header__container">
-    <a href="/" class="header__logo" aria-label="TeXplore – domů">
+    <a href="{{ '/' | relative_url }}" class="header__logo" aria-label="TeXplore – domů">
       <svg class="header__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5z"/>
         <path stroke-linecap="round" stroke-linejoin="round" d="M2 17l10 5 10-5"/>
@@ -16,7 +16,7 @@
         {% for item in site.data.navigation %}
         <li role="none">
           <a 
-            href="{{ item.url }}" 
+            href="{{ item.url | relative_url }}"
             class="header__nav-link{% if page.url == item.url %} header__nav-link--active{% endif %}"
             role="menuitem"
             {% if page.url == item.url %}aria-current="page"{% endif %}
@@ -48,7 +48,7 @@
           {% for item in site.data.navigation %}
           <li>
             <a 
-              href="{{ item.url }}" 
+              href="{{ item.url | relative_url }}"
               class="header__nav-link{% if page.url == item.url %} header__nav-link--active{% endif %}"
               {% if page.url == item.url %}aria-current="page"{% endif %}
             >

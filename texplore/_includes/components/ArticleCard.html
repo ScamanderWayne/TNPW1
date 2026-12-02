@@ -10,7 +10,7 @@
     <span class="card__tag">{{ include.category }}</span>
     {% endif %}
     <h3 class="card__title">
-      <a href="{{ include.url }}">{{ include.title }}</a>
+      <a href="{{ include.url | relative_url }}">{{ include.title }}</a>
     </h3>
     {% if include.excerpt %}
     <p class="card__excerpt">{{ include.excerpt }}</p>
