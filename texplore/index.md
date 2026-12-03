@@ -1,10 +1,8 @@
-
-**Soubor `index.md`:**
-```markdown
 ---
 layout: default
 title: Úvod
 description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
+permalink: /
 ---
 
 {% include components/Hero.html 

@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Šablona bloky"
 excerpt: "Vylepšená verze šablony pro dokumenty v blocích. Obsahuje balíček waytex.sty, příkazy waybox, wayitem a waytem pro rychlou tvorbu formátovaných sekcí."
 category: "Šablona"

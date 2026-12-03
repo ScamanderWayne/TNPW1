@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Dokument ve blocích"
 excerpt: "První pokus o vytvoření LaTeX šablony s vizuálně oddělenými bloky textu. Popis preambule, vlastních příkazů a použití mdframed pro barevné sekce."
 category: "Šablona"

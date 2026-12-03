@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Nejlepší editory pro LaTeX"
 excerpt: "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci."
 category: "Editor"

@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Seznam literatury"
 excerpt: "Největší osobní LaTeX projekt – maturitní čtenářský deník. Popis složité šablony FGBook.tex, vlastního balíčku waytex.sty, dark módu a automatického obsahu."
 category: "Projekt"

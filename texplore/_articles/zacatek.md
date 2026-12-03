@@ -1,4 +1,5 @@
 ---
+layout: article
 title: "Začínáme s LaTeXem"
 excerpt: "Naučte se základy LaTeXu od instalace po vytvoření prvního dokumentu. V tomto tutoriálu projdeme strukturu dokumentu, základní příkazy a tipy pro začátečníky."
 category: "Tutoriál"
