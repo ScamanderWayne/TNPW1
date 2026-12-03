@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Úvod
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
 ---
 
 {% include components/Hero.html 
-   title="TeXplore – Waynův tutoriál k systému LaTeX" 
-   subtitle="Moderní návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
+   title="TeXplore – Moderní tutoriály k systému LaTeX" 
+   subtitle="Návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
    cta_text="Prohlédnout tutoriály"
    cta_url="/tutoriály"
 %}
