@@ -1390,7 +1390,7 @@ Soubor: texplore/assets/css/styles.css
 @import url("components/faq.css") layer(components);
 @import url("components/form.css") layer(components);
 @import url("layers/utilities.css") layer(utilities);
-
+@layer reset, tokens, base, components, utilities;
 ---
 
 Soubor: texplore/Gemfile
