@@ -7,11 +7,11 @@
   {
     "id": "jak-zacit",
     "question": "Jak mohu začít s LaTeXem?",
-    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pokud chcete lokální instalaci, nainstalujte si TeX Live (Windows, Linux) nebo MacTeX (Mac)."
+    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pro lokální instalaci je vhodné použít TeX Live (Windows, Linux) nebo MacTeX (Mac)."
   },
   {
     "id": "kontakt",
     "question": "Jak mohu kontaktovat autora?",
-    "answer": "Použijte kontaktní formulář na stránce O projektu nebo mě najdete na GitHubu. Rád přijímám zpětnou vazbu i nápady na nové tutoriály."
+    "answer": "Je možné použít kontaktní formulář na stránce O projektu nebo autora najít na GitHubu. Zpětná vazba i nápady na nové tutoriály jsou vítány."
   }
 ]
