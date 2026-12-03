@@ -4,6 +4,9 @@ Filetree:
 
 texplore
 ├── _articles
+│   ├── co-je-latex.md
+│   ├── editory.md
+│   └── zacatek.md
 ├── assets
 │   ├── css
 │   │   ├── components
@@ -26,7 +29,6 @@ texplore
 │   └── config
 ├── _config.yml
 ├── _data
-│   ├── articles.json
 │   ├── faq.json
 │   └── navigation.json
 ├── faq.md
@@ -41,60 +43,15 @@ texplore
 │       └── Hero.html
 ├── index.md
 ├── _layouts
+│   ├── article.html
 │   └── default.html
 ├── o-projektu.md
 ├── tutoriály.md
 └── ukázky.md
 
-13 directories, 30 files
+13 directories, 33 files
 
 Obsah souborů:
-
-Soubor: texplore/_data/articles.json
----
-[
-  {
-    "id": "co-je-latex",
-    "title": "Co je LaTeX",
-    "excerpt": "LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů LaTeX odděluje obsah od formátování.",
-    "category": "Úvod",
-    "url": "/tutoriály/co-je-latex",
-    "date": "2025-06-17",
-    "author": "Scamander",
-    "isFeatured": true
-  },
-  {
-    "id": "o-mne",
-    "title": "O mně",
-    "excerpt": "Servus, tady Scamander. Vlastním jménem Libor Halík. Táhne mi na dva a dvacítku a toto je projekt na TNPW1 na UHK FIM.",
-    "category": "O autorovi",
-    "url": "/o-mne",
-    "date": "2025-06-06",
-    "author": "Scamander",
-    "isFeatured": false
-  },
-  {
-    "id": "zacatek",
-    "title": "Začínáme s LaTeXem",
-    "excerpt": "Naučte se základy LaTeXu od instalace po vytvoření prvního dokumentu. V tomto tutoriálu projdeme strukturu dokumentu, základní příkazy a tipy pro začátečníky.",
-    "category": "Tutoriál",
-    "url": "/tutoriály/zacatek",
-    "date": "2025-06-10",
-    "author": "Scamander",
-    "isFeatured": false
-  },
-  {
-    "id": "editory",
-    "title": "Nejlepší editory pro LaTeX",
-    "excerpt": "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci.",
-    "category": "Editor",
-    "url": "/tutoriály/editory",
-    "date": "2025-06-12",
-    "author": "Scamander",
-    "isFeatured": false
-  }
-]
----
 
 Soubor: texplore/_data/navigation.json
 ---
@@ -118,12 +75,12 @@ Soubor: texplore/_data/faq.json
   {
     "id": "jak-zacit",
     "question": "Jak mohu začít s LaTeXem?",
-    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pokud chcete lokální instalaci, nainstalujte si TeX Live (Windows, Linux) nebo MacTeX (Mac)."
+    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pro lokální instalaci je vhodné použít TeX Live (Windows, Linux) nebo MacTeX (Mac)."
   },
   {
     "id": "kontakt",
     "question": "Jak mohu kontaktovat autora?",
-    "answer": "Použijte kontaktní formulář na stránce O projektu nebo mě najdete na GitHubu. Rád přijímám zpětnou vazbu i nápady na nové tutoriály."
+    "answer": "Je možné použít kontaktní formulář na stránce O projektu nebo autora najít na GitHubu. Zpětná vazba i nápady na nové tutoriály jsou vítány."
   }
 ]
 ---
@@ -1383,12 +1340,12 @@ Soubor: texplore/index.md
 ---
 layout: default
 title: Úvod
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
 ---
 
 {% include components/Hero.html 
-   title="TeXplore – Waynův tutoriál k systému LaTeX" 
-   subtitle="Moderní návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
+   title="TeXplore – Moderní tutoriály k systému LaTeX" 
+   subtitle="Návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
    cta_text="Prohlédnout tutoriály"
    cta_url="/tutoriály"
 %}
@@ -1807,14 +1764,14 @@ description: Informace o projektu TeXplore a kontakt na autora.
 
 {% include components/Hero.html 
    title="O projektu TeXplore" 
-   subtitle="Studentský projekt Libora Halíka."
+   subtitle="Studentský projekt zaměřený na webové technologie a typografický systém LaTeX."
    variant="centered"
 %}
 
 <section class="section" aria-labelledby="about-heading">
   <div class="container flow">
     <h2 id="about-heading" class="section__title">Proč TeXplore?</h2>
-    <p>Projekt vznikl jako moderní převzetí původního webu WayTeX postaveného ve Webnode. Cílem bylo naučit se psát web ručně, bez vizuálního editoru, s důrazem na sémantické HTML, přístupnost a moderní CSS.</p>
+    <p>Projekt vznikl jako moderní převzetí původního webu postaveného ve Webnode. Cílem bylo naučit se psát web ručně, bez vizuálního editoru, s důrazem na sémantické HTML, přístupnost a moderní CSS.</p>
   </div>
 </section>
 
@@ -1935,10 +1892,63 @@ Soubor: texplore/_layouts/default.html
 </html>
 ---
 
+Soubor: texplore/_layouts/article.html
+---
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  {% include components/HeaderNav.html %}
+  
+  <main id="main-content">
+    <article class="section">
+      <div class="container flow">
+        <header class="article__header">
+          {% if page.category %}
+          <span class="card__tag">{{ page.category }}</span>
+          {% endif %}
+          <h1 class="article__title">{{ page.title }}</h1>
+          {% if page.date %}
+          <div class="card__meta">
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d. %m. %Y' }}</time>
+            {% if page.author %}<span>{{ page.author }}</span>{% endif %}
+          </div>
+          {% endif %}
+        </header>
+        
+        <div class="article__content flow">
+          {{ content }}
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="text-center">&copy; 2026 {{ site.title }} – {{ site.author }}. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+---
+
 Soubor: texplore/_config.yml
 ---
 title: TeXplore
-description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka.
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
 author: Libor Halík
 baseurl: "/TNPW1"
 url: "https://scamanderwayne.github.io"
@@ -1955,5 +1965,254 @@ collections:
   articles:
     output: true
     permalink: /:name/
+---
+
+Soubor: texplore/_articles/co-je-latex.md
+---
+---
+title: "Co je LaTeX"
+excerpt: "LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů LaTeX odděluje obsah od formátování."
+category: "Úvod"
+date: 2025-06-17
+author: "Autor"
+isFeatured: true
+---
+
+LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů, jako je Microsoft Word, LaTeX odděluje obsah od formátování – píšete text a příkazy, které definují strukturu a vzhled, a LaTeX se postará o perfektní výsledek. Je založen na jazyce TeX, který vytvořil Donald Knuth v roce 1978, a je oblíbený zejména v akademickém prostředí, technických oborech a všude tam, kde je kladen důraz na kvalitu a přesnost.
+
+## K čemu se LaTeX používá
+
+LaTeX je ideální pro dokumenty, které vyžadují složité formátování, matematické výrazy nebo konzistentní vzhled. Mezi hlavní oblasti použití patří:
+
+- **Vědecké články**: Díky balíčku `amsmath` umožňuje LaTeX psát složité rovnice s lehkostí a přesností.
+- **Knihy a skripta**: Třída `book` nabízí automatické generování obsahu, rejstříků a číslování kapitol.
+- **Prezentace**: S balíčkem `Beamer` vytvoříte profesionální slidy bez zbytečného klikání.
+- **Životopisy**: Šablony jako `moderncv` nabízejí elegantní a přehledné formáty.
+- **Tabulky a grafika**: Balíčky jako `booktabs` nebo `tikz` umožňují vytvářet přesné tabulky a diagramy.
+
+LaTeX je zdarma, open-source a funguje na všech platformách (Windows, macOS, Linux). Podporuje také češtinu díky balíčku `babel`.
+
+## Proč je LaTeX lepší než Word
+
+Microsoft Word je sice rozšířený, ale v mnoha ohledech za LaTeXem zaostává. Zde je několik důvodů:
+
+- **Kvalita sazby**: LaTeX automaticky optimalizuje rozložení textu, řádkování a odstavce, zatímco Word často produkuje nekonzistentní a neestetické výsledky.
+- **Matematické výrazy**: Psaní rovnic ve Wordu je pomalé a výsledky vypadají amatérsky. LaTeX je standardem pro matematiku a fyziku.
+- **Konzistence**: LaTeX používá šablony a příkazy, které zaručují jednotný vzhled. Ve Wordu se formátování často rozpadá při větších dokumentech.
+- **Velké dokumenty**: LaTeX zvládá stovky stran, automatické odkazy, obsahy a rejstříky bez problémů. Word se u dlouhých dokumentů zpomaluje a padá.
+- **Cena**: LaTeX je zcela zdarma, zatímco Word vyžaduje drahé licence nebo předplatné.
+- **Přizpůsobitelnost**: LaTeX umožňuje vytvořit vlastní šablony a příkazy, což je ve Wordu prakticky nemožné.
+- **Spolehlivost**: LaTeX dokumenty vypadají stejně na všech zařízeních a verzích. Word trpí problémy s kompatibilitou mezi verzemi a platformami.
+
+Další výhodou je, že LaTeX je textový systém, takže dokumenty lze psát v jakémkoli editoru a spravovat je verzovacími systémy jako Git. Word naopak ukládá soubory v proprietárním formátu, což komplikuje automatizaci.
+
+## Závěr
+
+LaTeX je mocný nástroj pro každého, kdo chce vytvářet profesionální dokumenty bez kompromisů. Ať už jste student, vědec, nebo jen někdo, kdo má dost nekvalitního formátování ve Wordu, LaTeX vám ušetří čas, nervy a peníze. Začněte s jednoduchým dokumentem a objevte, proč je LaTeX standardem v mnoha oborech!
+
+## Přečtěte si více
+
+**Česky:**
+- LaTeX pro začátečníky – Úvod do LaTeXu od MUNI.
+- CZ LaTeX – Česká TeXová komunita, dokumentace a tipy.
+
+**Anglicky:**
+- Overleaf Documentation – Komplexní průvodce pro začátečníky i pokročilé.
+- CTAN – Oficiální repozitář balíčků a dokumentace.
+- The LaTeX Wikibook – Podrobný tutoriál v angličtině.
+- TeX Stack Exchange – Komunitní fórum pro řešení problémů.
+
+**Knihy:**
+- "The LaTeX Companion" (Frank Mittelbach, Michel Goossens) – Podrobná příručka.
+- "Guide to LaTeX" (Helmut Kopka, Patrick W. Daly) – Praktický úvod.
+---
+
+Soubor: texplore/_articles/zacatek.md
+---
+---
+title: "Začínáme s LaTeXem"
+excerpt: "Naučte se základy LaTeXu od instalace po vytvoření prvního dokumentu. V tomto tutoriálu projdeme strukturu dokumentu, základní příkazy a tipy pro začátečníky."
+category: "Tutoriál"
+date: 2025-06-10
+author: "Autor"
+isFeatured: false
+---
+
+LaTeX je výkonný nástroj pro tvorbu profesionálních dokumentů, od zpráv a esejí po vědecké články a knihy. Pokud píšete v češtině, LaTeX vám umožní snadno zvládnout diakritiku, dělení slov a formátování. Tento článek je určen začátečníkům, kteří chtějí vytvořit svůj první dokument. Provedeme vás potřebným softwarem, nastavením dokumentu, velikostmi písma a papíru, kódováním a základními příkazy pro psaní textu.
+
+## Co potřebujete k začátku
+
+Pro práci s LaTeXem máte dvě hlavní možnosti:
+
+- **Overleaf**: Online editor, který nevyžaduje žádnou instalaci. Stačí se zaregistrovat na overleaf.com, vytvořit nový projekt a začít psát. Ideální pro rychlé testování nebo spolupráci.
+- **Lokální instalace**: Nainstalujte si LaTeX na svůj počítač (např. MiKTeX pro Windows nebo TeX Live pro macOS/Linux) a používejte editor jako TeXworks nebo TeXstudio. Tato varianta je vhodná, pokud chcete pracovat offline nebo potřebujete pokročilé funkce.
+
+Obě možnosti podporují češtinu, pokud správně nastavíte kódování a balíčky.
+
+## Výběr třídy dokumentu (\documentclass)
+
+Třída dokumentu určuje celkovou strukturu vašeho dokumentu. Nejčastější třídy jsou:
+
+- `article`: Pro krátké dokumenty, jako jsou eseje, zprávy nebo vědecké články. Podporuje sekce, podsekce a jednoduché formátování.
+- `report`: Pro delší dokumenty, např. závěrečné práce nebo technické zprávy. Obsahuje kapitoly a automaticky generuje titulní stranu nebo obsah.
+- `book`: Pro knihy nebo rozsáhlé projekty. Má funkce pro střídání levých a pravých stran a podporuje předmluvy nebo rejstříky.
+- `letter`: Pro psaní dopisů s přednastaveným formátem adresy a podpisu.
+
+Příklad nastavení třídy: `\documentclass[a4paper]{article}` vytvoří dokument ve formátu A4 s třídou article.
+
+## Nastavení velikosti papíru a písma
+
+LaTeX umožňuje přizpůsobit velikost papíru a písma přímo v příkazu `\documentclass`. Běžné možnosti pro papír:
+
+- `a4paper`: Standardní formát A4 (210 × 297 mm), vhodný pro většinu dokumentů.
+- `a5paper`: Menší formát A5, často pro brožury.
+- `letterpaper`: Americký formát Letter (8.5 × 11 palců).
+- `legalpaper`: Americký formát Legal (8.5 × 14 palců).
+
+Velikost písma lze nastavit pomocí volby, např. `\documentclass[12pt]{article}`. Možnosti jsou:
+
+- `10pt`: Výchozí velikost, vhodná pro většinu dokumentů.
+- `11pt`: O něco větší, pro lepší čitelnost.
+- `12pt`: Největší běžná velikost, často pro prezentace nebo starší čtenáře.
+
+Příklad: `\documentclass[a4paper,11pt]{report}` vytvoří zprávu na A4 s písmem 11 bodů.
+
+## Kódování: Proč je UTF-8 důležité
+
+LaTeX potřebuje znát kódování textu, aby správně zpracoval české znaky (např. č, š, ž). Nejčastější kódování:
+
+- **UTF-8**: Moderní standard, který podporuje všechny české znaky a je kompatibilní s většinou editorů. Používá se s balíčkem `\usepackage[utf8]{inputenc}`.
+- **Latin2 (ISO-8859-2)**: Starší kódování, méně běžné, používané v některých starých systémech. Vyžaduje `\usepackage[latin2]{inputenc}`.
+- **Windows-1250**: Kódování používané ve starších verzích Windows, dnes zřídka používané.
+
+Doporučuje se vždy používat UTF-8, protože je univerzální a bezproblémové. Ujistěte se, že váš editor (např. TeXstudio nebo Overleaf) je nastaven na ukládání souborů v UTF-8.
+
+## Základní příkazy pro psaní textu
+
+LaTeX nabízí jednoduché příkazy pro formátování odstavců a textu:
+
+- `\par`: Vytvoří nový odstavec s mezerou mezi odstavci. Např. po napsání `Text1.\par Text2.` začne Text2. jako nový odstavec.
+- `\\`: Ukončí řádek a pokračuje na novém řádku bez mezery. Např. `Text1.\\ Text2.` napíše Text2. hned na další řádek.
+- `\newpage`: Vynutí novou stránku, všechen následující text pokračuje na další stránce.
+- `\textbf{text}`: Vytvoří tučný text, např. `\textbf{Ahoj}` vypadá jako **Ahoj**.
+- `\textit{text}`: Vytvoří kurzívu, např. `\textit{Ahoj}` vypadá jako *Ahoj*.
+
+Tyto příkazy umožňují psát čistý a přehledný text bez složitého formátování.
+
+## Jak začít s prvním dokumentem
+
+1. Otevřete Overleaf nebo svůj lokální editor a vytvořte nový soubor.
+2. Nastavte třídu dokumentu, velikost papíru a písma.
+3. Přidejte balíčky pro českou podporu a kódování.
+4. Napište svůj text mezi `\begin{document}` a `\end{document}`.
+5. Zkompilujte dokument pomocí PDFLaTeX (v Overleaf klikněte na "Compile").
+
+## Ukázkový LaTeX kód
+
+```latex
+\documentclass[a4paper,11pt]{article}
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+Ahoj, světe! Toto je můj první dokument v LaTeXu.
+Český text s diakritikou, jako je švejk, funguje bez problémů.\par
+Tento text je v novém odstavci.\\
+Tento řádek je na novém řádku stejného odstavce.
+\textbf{Tučný text} a \textit{kurzíva} pro zvýraznění.
+
+\newpage
+Tento text se zobrazí na nové stránce.
+
+\end{document}
+```
+---
+
+Soubor: texplore/_articles/editory.md
+---
+
+---
+title: "Nejlepší editory pro LaTeX"
+excerpt: "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci."
+category: "Editor"
+date: 2025-06-12
+author: "Autor"
+isFeatured: false
+---
+
+Výběr správného editoru LaTeXu může výrazně usnadnit tvorbu dokumentů. Tento článek srovnává populární editory – TeXworks, TeXstudio, Overleaf a VS Code – a pomůže vybrat ten nejlepší.
+
+## Proč je editor důležitý?
+
+Editor LaTeXu poskytuje prostředí pro psaní, kompilaci a náhled dokumentů. Každý editor má své výhody, od jednoduchosti po pokročilé funkce jako autokompletace nebo podpora Gitu.
+
+## Požadavky
+
+- **Nainstalovaný LaTeX**: TeX Live, MacTeX nebo MiKTeX.
+- **Operační systém**: Windows, macOS nebo Linux.
+- **Připojení k internetu**: Pro Overleaf a instalaci některých editorů.
+
+## Přehled editorů
+
+### TeXworks
+
+- **Popis**: Jednoduchý editor, součást TeX Live a MacTeX.
+- **Výhody**: Lehký, intuitivní, ideální pro začátečníky.
+- **Nevýhody**: Omezené funkce, žádná autokompletace.
+- **Instalace**: Automaticky s TeX Live/MacTeX.
+
+### TeXstudio
+
+- **Popis**: Pokročilý editor s mnoha funkcemi.
+- **Výhody**: Autokompletace, zvýraznění syntaxe, podpora šablon.
+- **Nevýhody**: Vyžaduje samostatnou instalaci.
+- **Instalace**: Stáhněte z texstudio.org.
+
+### Overleaf
+
+- **Popis**: Online editor bez nutnosti instalace.
+- **Výhody**: Spolupráce v reálném čase, šablony, podpora češtiny.
+- **Nevýhody**: Závislost na internetu, omezení bezplatného plánu.
+- **Instalace**: Viz Overleaf.
+
+### VS Code s LaTeX Workshop
+
+- **Popis**: Moderní editor s rozšířením LaTeX Workshop.
+- **Výhody**: Přizpůsobitelné, podpora Gitu, pokročilé funkce.
+- **Nevýhody**: Vyžaduje konfiguraci.
+- **Instalace**: Viz Nastavení VS Code pro LaTeX s LaTeX Workshop.
+
+## Srovnání funkcí
+
+| Editor | Jednoduchost | Autokompletace | Online | Spolupráce | Git |
+|--------|-------------|----------------|--------|-----------|-----|
+| TeXworks | Vysoká | Ne | Ne | Ne | Ne |
+| TeXstudio | Střední | Ano | Ne | Ne | Ano |
+| Overleaf | Vysoká | Ano | Ano | Ano | Ano |
+| VS Code | Nízká | Ano | Ne | Ano | Ano |
+
+## Doporučení
+
+- **Začátečníci**: TeXworks nebo Overleaf pro jednoduchost.
+- **Pokročilí uživatelé**: TeXstudio nebo VS Code pro funkce.
+- **Týmová spolupráce**: Overleaf.
+
+## Testovací dokument
+
+Vyzkoušejte libovolný editor:
+
+```latex
+\documentclass[a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\begin{document}
+Toto je testovací dokument vytvořený v editoru LaTeXu!
+\end{document}
+```
 ---
 
