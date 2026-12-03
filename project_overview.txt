@@ -2176,6 +2176,8 @@ author: "Autor"
 isFeatured: false
 ---
 
+{% raw %}
+
 V rámci studia si jako každý jiný musí člověk vést čtenářský deník. A tak vznikl tento projekt – největší osobní LaTeX dokument do té doby. Rozdělen je na hlavní soubor `FGBook.tex` a vlastní balíček `waytex.sty`, což byl první pokus o separaci stylů od obsahu.
 
 ## Preambule hlavního souboru
@@ -2265,8 +2267,8 @@ Stránky používají vlastní styl `fancy` bez oddělovacích čar. Číslo str
 \tableofcontents
 \vfill
 \noindent\begin{minipage}{\textwidth}
-    {\TOCRULE{\rule{\linewidth}{0.4pt}}\vspace{1em}
-    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...}
+    {\TOCRULE{\rule{\linewidth}{0.4pt}}}\vspace{1em}
+    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...
 \end{minipage}
 \thispagestyle{fancyTOC}
 \newpage
@@ -2331,6 +2333,8 @@ Všechny složité definice, příkazy, barvy a formátování jsou uloženy v s
 
 Dokument obsahuje desítky literárních děl, každé na vlastní stránce s jednotným formátováním: nadpis, autor, literárně-historický kontext, ukázka textu, obsah a kompoziční výstavba. Tmavý režim, kompaktní sazba a automatický obsah z něj dělají funkční studijní materiál.
 
+{% endraw %}
+
 ---
 
 Soubor: texplore/_articles/sablona-bloky.md
@@ -2344,6 +2348,8 @@ date: 2025-06-21
 author: "Autor"
 isFeatured: false
 ---
+
+{% raw %}
 
 Pokračování příspěvku Dokument ve blocích. Původní polofunkční kód byl přepracován do znovupoužitelných maker a přesunut do vlastního balíčku `waytex.sty`. Díky tomu je hlavní soubor čistší a celá šablona lépe přenosná.
 
@@ -2481,6 +2487,8 @@ Do prvního argumentu patří název podsekce (zpracuje se přes `\wextbf`), do 
 
 Díky makerům je zdrojový kód přehledný a krátký. Šablona je vhodná pro taháky, poznámky i strukturované studijní materiály.
 
+{% endraw %}
+
 ---
 
 Soubor: texplore/_articles/dokument-ve-blokcich.md
@@ -2494,6 +2502,8 @@ date: 2025-06-20
 author: "Autor"
 isFeatured: false
 ---
+
+{% raw %}
 
 Toto byl první pokus o vytvoření dokumentu v LaTeXu, kde byl text řazen do vizuálně oddělených bloků. Výsledek vypadal natolik dobře, že z něj vznikl další template pro běžné použití.
 
@@ -2601,6 +2611,8 @@ Bez odsazení od levého okraje a se zúženými mezerami mezi položkami (`\ite
 ## Výsledek
 
 Tento dokument sloužil jako základ pro další vývoj. Ukázalo se, že kombinace tmavého režimu, barevných bloků a vlastních příkazů vytváří přehledné a esteticky příjemné dokumenty vhodné pro poznámky, taháky i studijní materiály.
+
+{% endraw %}
 
 ---
 
