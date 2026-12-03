@@ -1,7 +1,5 @@
-/* Design Tokens – @layer tokens */
 @layer tokens {
   :root {
-    /* === Globální tokeny (surové hodnoty) === */
     /* Barvy – modrá škála */
     --blue-50: #eff6ff;
     --blue-100: #dbeafe;
@@ -71,64 +69,7 @@
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
-    /* === Sémantické tokeny (význam) === */
-    /* Barvy – světlý režim (výchozí) */
-    --color-text: var(--gray-800);
-    --color-text-muted: var(--gray-500);
-    --color-text-inverted: var(--gray-50);
-    --color-bg: var(--gray-50);
-    --color-bg-elevated: #ffffff;
-    --color-bg-secondary: var(--gray-100);
-    --color-border: var(--gray-200);
-    --color-primary: var(--blue-600);
-    --color-primary-hover: var(--blue-700);
-    --color-primary-subtle: var(--blue-100);
-    --color-success: var(--green-500);
-    --color-warning: var(--amber-500);
-    --color-error: var(--red-500);
-
-    /* Komponentové tokeny (použití) */
-    --button-bg: var(--color-primary);
-    --button-bg-hover: var(--color-primary-hover);
-    --button-text: var(--color-text-inverted);
-    --button-radius: var(--radius-md);
-    --card-bg: var(--color-bg-elevated);
-    --card-border: var(--color-border);
-    --card-radius: var(--radius-lg);
-    --header-bg: var(--color-bg-elevated);
-    --header-border: var(--color-border);
-    --link-color: var(--color-primary);
-    --link-color-hover: var(--color-primary-hover);
-  }
-
-  /* Dark mode – preferuje systém */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-text: var(--gray-100);
-      --color-text-muted: var(--gray-400);
-      --color-text-inverted: var(--gray-900);
-      --color-bg: var(--gray-900);
-      --color-bg-elevated: var(--gray-800);
-      --color-bg-secondary: var(--gray-800);
-      --color-border: var(--gray-700);
-      --color-primary: var(--blue-400);
-      --color-primary-hover: var(--blue-300);
-      --color-primary-subtle: var(--blue-900);
-
-      --button-bg: var(--color-primary);
-      --button-bg-hover: var(--color-primary-hover);
-      --button-text: var(--color-text-inverted);
-      --card-bg: var(--color-bg-elevated);
-      --card-border: var(--color-border);
-      --header-bg: var(--color-bg-elevated);
-      --header-border: var(--color-border);
-      --link-color: var(--color-primary);
-      --link-color-hover: var(--color-primary-hover);
-    }
-  }
-
-  /* Dark mode – třída pro JS přepínání */
-  [data-theme="dark"] {
+    /* === Sémantické tokeny – výchozí dark režim === */
     --color-text: var(--gray-100);
     --color-text-muted: var(--gray-400);
     --color-text-inverted: var(--gray-900);
@@ -139,12 +80,18 @@
     --color-primary: var(--blue-400);
     --color-primary-hover: var(--blue-300);
     --color-primary-subtle: var(--blue-900);
+    --color-success: var(--green-500);
+    --color-warning: var(--amber-500);
+    --color-error: var(--red-500);
 
+    /* Komponentové tokeny */
     --button-bg: var(--color-primary);
     --button-bg-hover: var(--color-primary-hover);
     --button-text: var(--color-text-inverted);
+    --button-radius: var(--radius-md);
     --card-bg: var(--color-bg-elevated);
     --card-border: var(--color-border);
+    --card-radius: var(--radius-lg);
     --header-bg: var(--color-bg-elevated);
     --header-border: var(--color-border);
     --link-color: var(--color-primary);

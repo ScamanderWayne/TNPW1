@@ -1,26 +1,4 @@
-/* Hlavní JavaScript – TeXplore */
 document.addEventListener('DOMContentLoaded', () => {
-  // ===== Dark mode =====
-  const themeToggles = document.querySelectorAll('.header__theme-toggle');
-  const html = document.documentElement;
-  const STORAGE_KEY = 'texplore-theme';
-
-  // Inicializace – načtení uložené preference nebo systémového nastavení
-  const savedTheme = localStorage.getItem(STORAGE_KEY);
-  if (savedTheme) {
-    html.setAttribute('data-theme', savedTheme);
-  }
-
-  // Přepínání režimu
-  themeToggles.forEach(toggle => {
-    toggle.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem(STORAGE_KEY, next);
-    });
-  });
-
   // ===== Hamburger menu – zavření po kliknutí na odkaz =====
   const hamburgerDetails = document.querySelector('.header__hamburger');
   if (hamburgerDetails) {

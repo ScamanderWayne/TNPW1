@@ -1,4 +1,3 @@
-/* Hlavní stylopis TeXplore */
 @layer reset, tokens, base, components, utilities;
 
 @import url("layers/reset.css") layer(reset);

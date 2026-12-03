@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="light">
+<html lang="cs" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,23 +16,25 @@
   {% include components/HeaderNav.html %}
   
   <main id="main-content">
-    <article class="section">
-      <div class="container flow">
-        <header class="article__header">
-          {% if page.category %}
-          <span class="card__tag">{{ page.category }}</span>
-          {% endif %}
-          <h1 class="article__title">{{ page.title }}</h1>
-          {% if page.date %}
-          <div class="card__meta">
-            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d. %m. %Y' }}</time>
-            {% if page.author %}<span>{{ page.author }}</span>{% endif %}
+    <article class="section article">
+      <div class="container">
+        <div class="article__wrapper">
+          <header class="article__header">
+            {% if page.category %}
+            <span class="card__tag">{{ page.category }}</span>
+            {% endif %}
+            <h1 class="article__title">{{ page.title }}</h1>
+            {% if page.date %}
+            <div class="card__meta">
+              <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d. %m. %Y' }}</time>
+              {% if page.author %}<span>{{ page.author }}</span>{% endif %}
+            </div>
+            {% endif %}
+          </header>
+          
+          <div class="article__content">
+            {{ content }}
           </div>
-          {% endif %}
-        </header>
-        
-        <div class="article__content flow">
-          {{ content }}
         </div>
       </div>
     </article>

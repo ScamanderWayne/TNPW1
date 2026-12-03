@@ -1,4 +1,3 @@
-/* Button – @layer components */
 @layer components {
   .button {
     display: inline-flex;

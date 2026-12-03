@@ -1,4 +1,3 @@
-/* Utility třídy – @layer utilities */
 @layer utilities {
   .visually-hidden {
     position: absolute;

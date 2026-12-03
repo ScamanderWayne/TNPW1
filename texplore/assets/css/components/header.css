@@ -1,4 +1,3 @@
-/* Header – @layer components */
 @layer components {
   .header {
     position: sticky;
@@ -79,29 +78,6 @@
   .header__nav-link--active {
     color: var(--color-primary);
     background-color: var(--color-primary-subtle);
-  }
-
-  /* Theme toggle */
-  .header__theme-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: var(--space-xs);
-    color: var(--color-text);
-    background-color: transparent;
-    border-radius: var(--radius-md);
-    transition: background-color 0.2s ease;
-  }
-
-  .header__theme-toggle:hover {
-    background-color: var(--color-bg-secondary);
-  }
-
-  .header__theme-icon {
-    width: 20px;
-    height: 20px;
   }
 
   /* Hamburger – mobilní menu */
