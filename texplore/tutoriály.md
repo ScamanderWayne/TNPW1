@@ -14,9 +14,9 @@ description: Všechny tutoriály a návody k LaTeXu na jednom místě.
   <div class="container">
     <h2 id="tutorials-heading" class="section__title">Seznam tutoriálů</h2>
     <div class="articles-grid">
-      {% for article in site.data.articles %}
+      {% for article in site.articles %}
         {% if article.category == "Tutoriál" or article.category == "Úvod" or article.category == "Editor" %}
-          {% include components/ArticleCard.html 
+          {% include components/ContentCard.html 
              title=article.title 
              excerpt=article.excerpt 
              category=article.category 

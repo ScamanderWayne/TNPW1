@@ -15,9 +15,9 @@ description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka
   <div class="container">
     <h2 id="articles-heading" class="section__title">Nejnovější články</h2>
     <div class="articles-grid">
-      {% for article in site.data.articles %}
+      {% for article in site.articles %}
         {% if article.isFeatured %}
-          {% include components/ArticleCard.html 
+          {% include components/ContentCard.html 
              title=article.title 
              excerpt=article.excerpt 
              category=article.category 
@@ -28,9 +28,9 @@ description: Moderní tutoriály k LaTeXu a tvorbě dokumentů od Libora Halíka
              isFeatured=true %}
         {% endif %}
       {% endfor %}
-      {% for article in site.data.articles %}
+      {% for article in site.articles %}
         {% unless article.isFeatured %}
-          {% include components/ArticleCard.html 
+          {% include components/ContentCard.html 
              title=article.title 
              excerpt=article.excerpt 
              category=article.category 

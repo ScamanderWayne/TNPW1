@@ -1,4 +1,3 @@
-<!-- HeaderNav – BEM komponenta s hamburger menu -->
 <header class="header" role="banner">
   <div class="header__container">
     <a href="{{ '/' | relative_url }}" class="header__logo" aria-label="TeXplore – domů">
@@ -10,7 +9,6 @@
       <span>TeXplore</span>
     </a>
 
-    <!-- Desktop navigace -->
     <nav class="header__nav header__nav--desktop" aria-label="Hlavní navigace">
       <ul class="header__nav-list" role="menubar">
         {% for item in site.data.navigation %}
@@ -28,7 +26,6 @@
       </ul>
     </nav>
 
-    <!-- Mobilní hamburger menu -->
     <details class="header__hamburger" role="navigation" aria-label="Mobilní navigace">
       <summary class="header__hamburger-button" aria-label="Otevřít menu">
         <svg class="header__hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

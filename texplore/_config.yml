@@ -11,3 +11,8 @@ plugins:
   - jekyll-sitemap
 
 data_dir: _data
+
+collections:
+  articles:
+    output: true
+    permalink: /:name/

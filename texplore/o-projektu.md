@@ -6,7 +6,7 @@ description: Informace o projektu TeXplore a kontakt na autora.
 
 {% include components/Hero.html 
    title="O projektu TeXplore" 
-   subtitle="Osobní projekt Libora Halíka, žáka Střední školy Olgy Havlové v Janských Lázních."
+   subtitle="Studentský projekt Libora Halíka."
    variant="centered"
 %}
 
@@ -14,7 +14,6 @@ description: Informace o projektu TeXplore a kontakt na autora.
   <div class="container flow">
     <h2 id="about-heading" class="section__title">Proč TeXplore?</h2>
     <p>Projekt vznikl jako moderní převzetí původního webu WayTeX postaveného ve Webnode. Cílem bylo naučit se psát web ručně, bez vizuálního editoru, s důrazem na sémantické HTML, přístupnost a moderní CSS.</p>
-    <p>Články v kategoriích Editory a Tvorba dokumentů jsou z většiny generovány umělou inteligencí. Osobní zkušenosti a návody píšu sám.</p>
   </div>
 </section>
 
