@@ -62,15 +62,23 @@
     color: var(--color-error);
   }
 
-  .form__input:user-invalid + .form__error,
-  .form__textarea:user-invalid + .form__error,
-  .form__select:user-invalid + .form__error {
+  /* Zobrazení chyby při neplatném poli – hint je mezi inputem a error, takže použijeme ~ */
+  .form__input:user-invalid ~ .form__error,
+  .form__textarea:user-invalid ~ .form__error,
+  .form__select:user-invalid ~ .form__error {
+    display: block;
+  }
+
+  /* Checkbox má jinou strukturu – error je za checkbox-group */
+  .form__checkbox-group:has(:user-invalid) ~ .form__error,
+  .form__checkbox-group:has(:user-invalid) + .form__error {
     display: block;
   }
 
   .form__hint {
     font-size: var(--fs-xs);
     color: var(--color-text-muted);
+    line-height: 1.5;
   }
 
   .form__actions {

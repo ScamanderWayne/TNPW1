@@ -40,7 +40,7 @@ Další výhodou je, že LaTeX je textový systém, takže dokumenty lze psát v
 
 ## Závěr
 
-LaTeX je mocný nástroj pro každého, kdo chce vytvářet profesionální dokumenty bez kompromisů. Ať už jste student, vědec, nebo jen někdo, kdo má dost nekvalitního formátování ve Wordu, LaTeX vm ušetří čas, nervy a peníze. Začněte s jednoduchým dokumentem a objevte, proč je LaTeX standardem v mnoha oborech!
+LaTeX je mocný nástroj pro každého, kdo chce vytvářet profesionální dokumenty bez kompromisů. Ať už jste student, vědec, nebo jen někdo, kdo má dost nekvalitního formátování ve Wordu, LaTeX vám ušetří čas, nervy a peníze. Začněte s jednoduchým dokumentem a objevte, proč je LaTeX standardem v mnoha oborech!
 
 ## Přečtěte si více
 
