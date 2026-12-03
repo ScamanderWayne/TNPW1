@@ -8,6 +8,8 @@ author: "Autor"
 isFeatured: false
 ---
 
+{% raw %}
+
 Toto byl první pokus o vytvoření dokumentu v LaTeXu, kde byl text řazen do vizuálně oddělených bloků. Výsledek vypadal natolik dobře, že z něj vznikl další template pro běžné použití.
 
 ## Preambule
@@ -114,3 +116,5 @@ Bez odsazení od levého okraje a se zúženými mezerami mezi položkami (`\ite
 ## Výsledek
 
 Tento dokument sloužil jako základ pro další vývoj. Ukázalo se, že kombinace tmavého režimu, barevných bloků a vlastních příkazů vytváří přehledné a esteticky příjemné dokumenty vhodné pro poznámky, taháky i studijní materiály.
+
+{% endraw %}

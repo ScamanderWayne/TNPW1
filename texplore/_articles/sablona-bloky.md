@@ -8,6 +8,8 @@ author: "Autor"
 isFeatured: false
 ---
 
+{% raw %}
+
 Pokračování příspěvku Dokument ve blocích. Původní polofunkční kód byl přepracován do znovupoužitelných maker a přesunut do vlastního balíčku `waytex.sty`. Díky tomu je hlavní soubor čistší a celá šablona lépe přenosná.
 
 ## Preambule
@@ -143,3 +145,5 @@ Do prvního argumentu patří název podsekce (zpracuje se přes `\wextbf`), do 
 ```
 
 Díky makerům je zdrojový kód přehledný a krátký. Šablona je vhodná pro taháky, poznámky i strukturované studijní materiály.
+
+{% endraw %}

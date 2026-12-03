@@ -8,6 +8,8 @@ author: "Autor"
 isFeatured: false
 ---
 
+{% raw %}
+
 V rámci studia si jako každý jiný musí člověk vést čtenářský deník. A tak vznikl tento projekt – největší osobní LaTeX dokument do té doby. Rozdělen je na hlavní soubor `FGBook.tex` a vlastní balíček `waytex.sty`, což byl první pokus o separaci stylů od obsahu.
 
 ## Preambule hlavního souboru
@@ -97,8 +99,8 @@ Stránky používají vlastní styl `fancy` bez oddělovacích čar. Číslo str
 \tableofcontents
 \vfill
 \noindent\begin{minipage}{\textwidth}
-    {\TOCRULE{\rule{\linewidth}{0.4pt}}\vspace{1em}
-    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...}
+    {\TOCRULE{\rule{\linewidth}{0.4pt}}}\vspace{1em}
+    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...
 \end{minipage}
 \thispagestyle{fancyTOC}
 \newpage
@@ -162,3 +164,5 @@ Všechny složité definice, příkazy, barvy a formátování jsou uloženy v s
 ## Výsledek
 
 Dokument obsahuje desítky literárních děl, každé na vlastní stránce s jednotným formátováním: nadpis, autor, literárně-historický kontext, ukázka textu, obsah a kompoziční výstavba. Tmavý režim, kompaktní sazba a automatický obsah z něj dělají funkční studijní materiál.
+
+{% endraw %}
