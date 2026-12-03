@@ -47,7 +47,7 @@
     padding: var(--space-2xs) var(--space-xs);
     font-size: var(--fs-xs);
     font-weight: var(--fw-medium);
-    color: var(--color-primary);
+    color: var(--blue-200);
     background-color: var(--color-primary-subtle);
     border-radius: var(--radius-sm);
     text-transform: uppercase;
@@ -132,7 +132,7 @@
       aspect-ratio: 4 / 3;
     }
   }
-  
+
   .card:not(:has(.card__image-wrapper)) {
     border-top: 3px solid var(--color-primary);
     padding-block-start: var(--space-sm);

@@ -1,5 +1,3 @@
-@layer reset, tokens, base, components, utilities;
-
 @import url("layers/reset.css") layer(reset);
 @import url("layers/tokens.css") layer(tokens);
 @import url("layers/base.css") layer(base);
@@ -10,3 +8,4 @@
 @import url("components/faq.css") layer(components);
 @import url("components/form.css") layer(components);
 @import url("layers/utilities.css") layer(utilities);
+@layer reset, tokens, base, components, utilities;

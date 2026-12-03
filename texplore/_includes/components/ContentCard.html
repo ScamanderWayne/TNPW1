@@ -16,7 +16,7 @@
     {% endif %}
     {% if include.date or include.author %}
     <div class="card__meta">
-      {% if include.date %}<time datetime="{{ include.date }}">{{ include.date | date: "%d. %m. %Y" }}</time>{% endif %}
+      {% if include.date %}<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{{ include.date | date: "%d. %m. %Y" }}</time>{% endif %}
       {% if include.author %}<span>{{ include.author }}</span>{% endif %}
     </div>
     {% endif %}
