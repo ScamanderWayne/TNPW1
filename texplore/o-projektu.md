@@ -6,7 +6,7 @@ description: Informace o projektu TeXplore a kontakt na autora.
 
 {% include components/Hero.html 
    title="O projektu TeXplore" 
-   subtitle="Studentský projekt zaměřený na webové technologie a typografický systém LaTeX."
+   subtitle="Studentský projekt zaměřený na typografický systém LaTeX."
    variant="centered"
 %}
 
