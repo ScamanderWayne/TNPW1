@@ -5,7 +5,11 @@ Filetree:
 texplore
 ├── _articles
 │   ├── co-je-latex.md
+│   ├── dokument-ve-blocich.md
+│   ├── dokument-ve-blokcich.md
 │   ├── editory.md
+│   ├── sablona-bloky.md
+│   ├── seznam-literatury.md
 │   └── zacatek.md
 ├── assets
 │   ├── css
@@ -49,7 +53,7 @@ texplore
 ├── tutoriály.md
 └── ukázky.md
 
-13 directories, 33 files
+13 directories, 37 files
 
 Obsah souborů:
 
@@ -492,6 +496,48 @@ Soubor: texplore/assets/css/layers/tokens.css
 }
 ---
 
+Soubor: texplore/assets/css/layers/utilities.css
+---
+/* Utility třídy – @layer utilities */
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  .flow > * + * {
+    margin-block-start: var(--flow-space, var(--space-m));
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .sr-only {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+---
+
 Soubor: texplore/assets/css/layers/base.css
 ---
 /* Základní styly – @layer base */
@@ -553,6 +599,7 @@ Soubor: texplore/assets/css/layers/base.css
   img {
     height: auto;
     border-radius: var(--radius-md);
+    max-width: 100%;
   }
 
   code,
@@ -570,6 +617,7 @@ Soubor: texplore/assets/css/layers/base.css
     padding: var(--space-md);
     border-radius: var(--radius-lg);
     overflow-x: auto;
+    margin-bottom: var(--space-md);
   }
 
   pre code {
@@ -601,70 +649,112 @@ Soubor: texplore/assets/css/layers/base.css
     border-top: 1px solid var(--color-border);
   }
 
-  .about__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-lg);
-    max-width: 48rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .about__intro {
-      flex-direction: row;
-      text-align: left;
-    }
-  }
-
-  .about__image {
-    flex-shrink: 0;
-    border-radius: var(--radius-lg);
-  }
-}
----
-
-Soubor: texplore/assets/css/layers/utilities.css
----
-/* Utility třídy – @layer utilities */
-@layer utilities {
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 80rem;
-    margin-inline: auto;
-    padding-inline: var(--space-md);
-  }
-
-  .flow > * + * {
-    margin-block-start: var(--flow-space, var(--space-m));
-  }
-
   .text-center {
     text-align: center;
   }
 
-  .sr-only {
-    position: absolute;
-    left: -10000px;
-    top: auto;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+  /* Article page styles */
+  .article {
+    min-height: 60vh;
+  }
+
+  .article__wrapper {
+    max-width: 70ch;
+    margin-inline: auto;
+  }
+
+  .article__header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article__title {
+    font-size: var(--fs-4xl);
+    margin-block: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article__content {
+    color: var(--color-text);
+  }
+
+  .article__content h2 {
+    font-size: var(--fs-2xl);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article__content h3 {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .article__content p {
+    margin-bottom: var(--space-md);
+    max-width: 65ch;
+  }
+
+  .article__content pre {
+    margin-block: var(--space-lg);
+  }
+
+  .article__content ul,
+  .article__content ol {
+    padding-left: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .article__content ul {
+    list-style: disc;
+  }
+
+  .article__content ol {
+    list-style: decimal;
+  }
+
+  .article__content li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .article__content blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--space-md);
+    margin-left: 0;
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+
+  .article__content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-md);
+  }
+
+  .article__content th,
+  .article__content td {
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .article__content th {
+    background-color: var(--color-bg-secondary);
+    font-weight: var(--fw-bold);
+  }
+
+  .article__content hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-block: var(--space-lg);
   }
 }
+
 ---
 
 Soubor: texplore/assets/css/styles.css
@@ -1337,6 +1427,9 @@ Soubor: texplore/assets/css/components/form.css
 
 Soubor: texplore/index.md
 ---
+
+**Soubor `index.md`:**
+```markdown
 ---
 layout: default
 title: Úvod
@@ -1354,30 +1447,16 @@ description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
   <div class="container">
     <h2 id="articles-heading" class="section__title">Nejnovější články</h2>
     <div class="articles-grid">
-      {% for article in site.articles %}
-        {% if article.isFeatured %}
-          {% include components/ContentCard.html 
-             title=article.title 
-             excerpt=article.excerpt 
-             category=article.category 
-             image=article.image 
-             url=article.url 
-             date=article.date 
-             author=article.author 
-             isFeatured=true %}
-        {% endif %}
-      {% endfor %}
-      {% for article in site.articles %}
-        {% unless article.isFeatured %}
-          {% include components/ContentCard.html 
-             title=article.title 
-             excerpt=article.excerpt 
-             category=article.category 
-             image=article.image 
-             url=article.url 
-             date=article.date 
-             author=article.author %}
-        {% endunless %}
+      {% assign sorted_articles = site.articles | sort: 'date' | reverse %}
+      {% for article in sorted_articles limit: 6 %}
+        {% include components/ContentCard.html 
+           title=article.title 
+           excerpt=article.excerpt 
+           category=article.category 
+           image=article.image 
+           url=article.url 
+           date=article.date 
+           author=article.author %}
       {% endfor %}
     </div>
   </div>
@@ -1688,7 +1767,7 @@ description: Všechny tutoriály a návody k LaTeXu na jednom místě.
     <h2 id="tutorials-heading" class="section__title">Seznam tutoriálů</h2>
     <div class="articles-grid">
       {% for article in site.articles %}
-        {% if article.category == "Tutoriál" or article.category == "Úvod" or article.category == "Editor" %}
+        {% if article.tags contains "tutoriály" %}
           {% include components/ContentCard.html 
              title=article.title 
              excerpt=article.excerpt 
@@ -1709,46 +1788,31 @@ Soubor: texplore/ukázky.md
 ---
 layout: default
 title: Ukázky
-description: Ukázkové LaTeX dokumenty a šablony ke stažení.
+description: Ukázkové LaTeX projekty, šablony a dokumenty.
 ---
 
 {% include components/Hero.html 
    title="Ukázky LaTeX dokumentů" 
-   subtitle="Inspirujte se připravenými šablonami a ukázkovými kódy."
+   subtitle="Inspirujte se připravenými šablonami a ukázkovými projekty."
    variant="centered"
 %}
 
 <section class="section" aria-labelledby="examples-heading">
   <div class="container">
-    <h2 id="examples-heading" class="section__title">Ukázkové kódy</h2>
+    <h2 id="examples-heading" class="section__title">Ukázkové projekty</h2>
     <div class="articles-grid">
-      <article class="card">
-        <div class="card__content">
-          <span class="card__tag">Šablona</span>
-          <h3 class="card__title">
-            <a href="#">Základní struktura dokumentu</a>
-          </h3>
-          <p class="card__excerpt">Ukázka minimálního funkčního LaTeX dokumentu s nadpisy, odstavci a seznamy.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card__content">
-          <span class="card__tag">Matematika</span>
-          <h3 class="card__title">
-            <a href="#">Matematické vzorce</a>
-          </h3>
-          <p class="card__excerpt">Příklady psaní rovnic, zlomků, integrálů a matic v prostředí LaTeX.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="card__content">
-          <span class="card__tag">Prezentace</span>
-          <h3 class="card__title">
-            <a href="#">Beamer prezentace</a>
-          </h3>
-          <p class="card__excerpt">Šablona pro tvorbu profesionálních slidů pomocí třídy Beamer.</p>
-        </div>
-      </article>
+      {% for article in site.articles %}
+        {% if article.tags contains "ukázky" %}
+          {% include components/ContentCard.html 
+             title=article.title 
+             excerpt=article.excerpt 
+             category=article.category 
+             image=article.image 
+             url=article.url 
+             date=article.date 
+             author=article.author %}
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -1976,6 +2040,8 @@ category: "Úvod"
 date: 2025-06-17
 author: "Autor"
 isFeatured: true
+tags:
+  - tutoriály
 ---
 
 LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů, jako je Microsoft Word, LaTeX odděluje obsah od formátování – píšete text a příkazy, které definují strukturu a vzhled, a LaTeX se postará o perfektní výsledek. Je založen na jazyce TeX, který vytvořil Donald Knuth v roce 1978, a je oblíbený zejména v akademickém prostředí, technických oborech a všude tam, kde je kladen důraz na kvalitu a přesnost.
@@ -2036,6 +2102,8 @@ category: "Tutoriál"
 date: 2025-06-10
 author: "Autor"
 isFeatured: false
+tags:
+  - tutoriály
 ---
 
 LaTeX je výkonný nástroj pro tvorbu profesionálních dokumentů, od zpráv a esejí po vědecké články a knihy. Pokud píšete v češtině, LaTeX vám umožní snadno zvládnout diakritiku, dělení slov a formátování. Tento článek je určen začátečníkům, kteří chtějí vytvořit svůj první dokument. Provedeme vás potřebným softwarem, nastavením dokumentu, velikostmi písma a papíru, kódováním a základními příkazy pro psaní textu.
@@ -2132,7 +2200,6 @@ Tento text se zobrazí na nové stránce.
 
 Soubor: texplore/_articles/editory.md
 ---
-
 ---
 title: "Nejlepší editory pro LaTeX"
 excerpt: "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci."
@@ -2140,6 +2207,8 @@ category: "Editor"
 date: 2025-06-12
 author: "Autor"
 isFeatured: false
+tags:
+  - tutoriály
 ---
 
 Výběr správného editoru LaTeXu může výrazně usnadnit tvorbu dokumentů. Tento článek srovnává populární editory – TeXworks, TeXstudio, Overleaf a VS Code – a pomůže vybrat ten nejlepší.
@@ -2214,5 +2283,450 @@ Vyzkoušejte libovolný editor:
 Toto je testovací dokument vytvořený v editoru LaTeXu!
 \end{document}
 ```
+---
+
+Soubor: texplore/_articles/dokument-ve-blocich.md
+---
+
+---
+
+Soubor: texplore/_articles/seznam-literatury.md
+---
+---
+title: "Seznam literatury"
+excerpt: "Největší osobní LaTeX projekt – maturitní čtenářský deník. Popis složité šablony FGBook.tex, vlastního balíčku waytex.sty, dark módu a automatického obsahu."
+category: "Projekt"
+tags: ["ukázky"]
+date: 2025-06-22
+author: "Autor"
+isFeatured: false
+---
+
+V rámci studia si jako každý jiný musí člověk vést čtenářský deník. A tak vznikl tento projekt – největší osobní LaTeX dokument do té doby. Rozdělen je na hlavní soubor `FGBook.tex` a vlastní balíček `waytex.sty`, což byl první pokus o separaci stylů od obsahu.
+
+## Preambule hlavního souboru
+
+```latex
+\documentclass{extarticle}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[czech]{babel}
+\usepackage{csquotes}
+\usepackage{moresize}
+\usepackage{fancyhdr}
+\usepackage[a4paper, left=1cm,right=1cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{fontsize}
+\usepackage{coffeestains}
+\usepackage{waytex}
+\enabledarkmode
+```
+
+- `\documentclass{extarticle}`: rozšířená třída `article` s větším rozsahem velikostí písma.
+- `\usepackage{fontspec}`: nastavení fontu pomocí LuaLaTeXu, hlavní font je Latin Modern Roman.
+- `\usepackage{csquotes}`: správné české uvozovky.
+- `\usepackage{moresize}` a `\usepackage{fontsize}`: rozšířené možnosti velikosti textu.
+- `\usepackage{fancyhdr}`: vlastní zápatí a záhlaví stránek.
+- `\usepackage{wrapfig}`: prostředí pro obtékání textu kolem obrázků či ukázek.
+- `\usepackage{coffeestains}`: vtipný balíček pro přidání skvrn od kávy (volitelné).
+- `\usepackage{waytex}`: vlastní balíček se všemi definicemi a příkazy.
+- `\enabledarkmode`: zapnutí tmavého pozadí.
+
+## Nastavení vzhledu sekcí
+
+```latex
+\titleformat{\part}{\normalfont\Large\bfseries}{\thepart}{}{}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{}{}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection}{}{}
+
+\titlespacing{\part}{0pt}{0pt}{0pt}
+\titlespacing{\section}{0pt}{0pt}{0pt}
+\titlespacing{\subsection}{1em}{0pt}{0pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+```
+
+Formátování nadpisů je zjednodušeno a zbaveno nadbytečných mezer. Odsazení prvního řádku a mezi-odstavcové mezery jsou vynulovány.
+
+## PDF metadata
+
+```latex
+\setauthor{Libor Halík}
+
+\pdfkeywords{maturita, čeština, čtenářské deníky, Shakespeare, Hamlet, ...}
+
+\setpdfmetadata{Povinná literatura k maturitní zkoušce}
+  {Materiály z literatury k maturitní zkoušce, studijní projekt z období 2021 až 2025}
+```
+
+Vlastní příkazy `\setauthor`, `\pdfkeywords` a `\setpdfmetadata` (definované v `waytex.sty`) umožňují nastavit metadata výsledného PDF – autora, klíčová slova, titul a popis.
+
+## Číslování stránek
+
+```latex
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\changefontsize{7pt} \textbfhl{\thepage. stránka}}}
+
+\fancypagestyle{fancyTOC}{
+	\fancyfoot[C]{{\changefontsize{7pt} \TOCBF{\thepage. stránka}}}
+}
+```
+
+Stránky používají vlastní styl `fancy` bez oddělovacích čar. Číslo stránky je v zápatí uprostřed velmi malým písmem (7pt). Pro stránku obsahu existuje variantní styl `fancyTOC` s jinou barvou textu.
+
+## Struktura dokumentu
+
+### Obsah
+
+```latex
+\changefontsize{7pt}
+\wtoc{SEZNAM LIT}{ERATURY}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\textwidth}
+    {\TOCRULE{\rule{\linewidth}{0.4pt}}\vspace{1em}
+    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...}
+\end{minipage}
+\thispagestyle{fancyTOC}
+\newpage
+```
+
+Název obsahu je předefinován přes `\wtoc` na "SEZNAM LITERATURY". V dolní části stránky jsou pravidla maturity (minimální počet děl, poezie, próza, drama). Příkazy `\TOCBF`, `\TOCIT` a `\TOCRULE` zajišťují barevné formátování textu a linek dle aktuálního režimu (světlý/tmavý).
+
+### Literární historie a díla
+
+```latex
+\bigsection{Světová a česká literatura do konce 18. století}[min. 2 literární díla]
+\drama{Hamlet}{WILLIAM SHAKESPEARE}
+```
+
+- `\bigsection`: nejvyšší úroveň nadpisu (odpovídá `\part`), do obsahu se vloží barevný nadpis s poznámkou v závorce.
+- `\drama`, `\poezie`, `\proza`: příkazy pro konkrétní díla. Automaticky nastavují barvy, vkládají název, autora a metadata do obsahu.
+
+### Ukázka textu a sekce
+
+```latex
+\noindent\begin{wrapfigure}{r}{0.35\textwidth}
+\tiny\subwection{Ukázka z díla:}
+\setlength{\parindent}{3pt}\noindent
+\textsc{Hamlet:} Být nebo nebýt -- to je otázka...
+\end{wrapfigure}
+
+\wection{LITERÁRNÍ HISTORIE}
+\subwection{Politická situace:}
+```
+
+- `wrapfigure`: vloží ukázku textu do horního pravého rohu, obtékaného hlavním textem.
+- `\wection` a `\subwection`: barevné podsekce, jejichž pozadí splývá se stránkou nebo je kontrastní.
+
+## Zajímavé triky
+
+### Skrytí stránky
+
+```latex
+\newcommand{\killpage}{%
+	\AtBeginShipoutNext{%
+		\AtBeginShipoutDiscard
+		\addtocounter{page}{-1}%
+	}%
+}
+```
+
+Příkaz `\killpage` zamezí vytištění následující stránky a opraví číslování, aby se nerozbila čísla stránek v obsahu.
+
+### Podmíněné barvy podle režimu
+
+```latex
+\NewDocumentCommand{\WIDTF}{m m}{\IfDarkModeTF{#1}{#2}}
+```
+
+Zkratka pro `\IfDarkModeTF` z balíčku `darkmode`. Umožňuje definovat dvě varianty barvy/textu – jednu pro tmavý, druhou pro světlý režim.
+
+## Vlastní balíček waytex.sty
+
+Všechny složité definice, příkazy, barvy a formátování jsou uloženy v samostatném souboru `waytex.sty`. Díky tomu je hlavní soubor `FGBook.tex` přehledný a zaměřený pouze na obsah. Balíček lze znovu použít v jiných dokumentech.
+
+## Výsledek
+
+Dokument obsahuje desítky literárních děl, každé na vlastní stránce s jednotným formátováním: nadpis, autor, literárně-historický kontext, ukázka textu, obsah a kompoziční výstavba. Tmavý režim, kompaktní sazba a automatický obsah z něj dělají funkční studijní materiál.
+
+---
+
+Soubor: texplore/_articles/sablona-bloky.md
+---
+---
+title: "Šablona bloky"
+excerpt: "Vylepšená verze šablony pro dokumenty v blocích. Obsahuje balíček waytex.sty, příkazy waybox, wayitem a waytem pro rychlou tvorbu formátovaných sekcí."
+category: "Šablona"
+tags: ["ukázky"]
+date: 2025-06-21
+author: "Autor"
+isFeatured: false
+---
+
+Pokračování příspěvku Dokument ve blocích. Původní polofunkční kód byl přepracován do znovupoužitelných maker a přesunut do vlastního balíčku `waytex.sty`. Díky tomu je hlavní soubor čistší a celá šablona lépe přenosná.
+
+## Preambule
+
+```latex
+\documentclass{article}
+\usepackage[czech]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{nopageno}
+\usepackage{xcolor}
+\usepackage[enable]{darkmode}
+\usepackage{mdframed}
+\usepackage{lmodern}
+\usepackage[fixed]{fontawesome5}
+\usepackage{lipsum}
+\usepackage{titlesec}
+```
+
+Oproti původní verzi přibyl balíček `lipsum` pro generování ukázkového textu a `titlesec` pro úpravu odsazení kolem názvů sekcí.
+
+## Nastavení barev a mezer
+
+```latex
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+
+\definecolor{WPP}{HTML}{00FFFF} %cyan
+%\definecolor{WPP}{HTML}{0066CC} %blue
+%\definecolor{WPP}{HTML}{C9A12A} %gold
+%\definecolor{WPP}{HTML}{EC2B2B} %red
+
+\setlist[itemize]{label=\textcolor{WPP}{$\hookrightarrow$}}
+
+\definecolor{DP}{HTML}{293133}
+```
+
+- `\titlespacing*`: maže nadbytečné mezery nad a pod sekcemi.
+- `WPP` (Way Paper Primary): hlavní akcentová barva dokumentu. Poslední definovaná platí, takže odkomentováním řádku se jednoduše změní barevné schéma celého dokumentu.
+- `DP`: barva pozadí, shodná s barvou papíru. Pro světlý mód stačí změnit na `FFFFFF` a vypnout `darkmode`.
+
+## Vlastní příkazy
+
+### Nadpisy a zvýraznění
+
+```latex
+\NewDocumentCommand{\wextbf}{m}{%
+	{\subsection*{\vspace{-6pt}\hspace{-7pt}\noindent\colorbox{WPP}{\color{DP}{#1}}}}
+}
+
+\NewDocumentCommand{\textbw}{m}{%
+	{\color{WPP}{#1}}
+}
+
+\NewDocumentCommand{\wemph}{m}{%
+	{\color{WPP}\emph{#1}}
+}
+```
+
+- `\wextbf`: podsekce v barevném čtverci. Oproti původní verzi využívá `\subsection*` pro lepší strukturu.
+- `\textbw`: barevné zvýraznění textu.
+- `\wemph`: barevná kurzíva.
+
+### Sekce přes celou šířku
+
+```latex
+\NewDocumentCommand{\mysection}{m m}{%
+	\setlength\fboxsep{4pt}
+	\section*{\colorbox{DP}{\makebox[\dimexpr\textwidth-2\fboxsep\relax]{\color{WPP}#1\hfill#2}}}\vspace{-3pt}
+}
+```
+
+První argument je hlavní název, druhý dodatečný text (např. poznámka nebo filtr). Celá sekce je podbarvena barvou `DP` s textem `WPP`.
+
+### Automatický blok waybox
+
+```latex
+\NewDocumentCommand{\waybox}{m m}{%
+\begin{mdframed}[backgroundcolor=DP,%
+	linecolor=WPP,%
+	linewidth=2pt,%
+	innertopmargin=5pt,%
+	innerbottommargin=5pt,%
+	innerleftmargin=5pt,%
+	innerrightmargin=5pt]\color{white}%
+	\wextbf{#1}\par%
+	#2%
+\end{mdframed}%
+}
+```
+
+Do prvního argumentu patří název podsekce (zpracuje se přes `\wextbf`), do druhého obsah bloku. Automaticky vytvoří podbarvený rámeček s azurovým okrajem.
+
+### Seznamy wayitem a waytem
+
+```latex
+\NewDocumentCommand{\wayitem}{m m}{%
+\begin{itemize}[leftmargin=*]\setlength\itemsep{#2}%
+	#1%
+\end{itemize}%
+}
+
+\NewDocumentCommand{\wtem}{m}{%
+\item \textbw{#1} --%
+}
+```
+
+- `\wayitem`: obal pro `itemize`, kde první argument obsahuje položky a druhý řídí mezery mezi nimi.
+- `\wtem`: zjednodušení jedné položky – napíše barevný termín a pomlčku.
+
+## Ukázka použití
+
+```latex
+\begin{document}\fontsize{10pt}{10pt}\selectfont\setlength\parindent{0em}
+	\mysection{Section1}{template darkmode with block function}
+	\waybox{Subsection1}{\lipsum[1]}
+	\waybox{Subsection2}{
+		Some basically random text, but with emphasis \wemph{here} and \wemph{there}.
+		\wayitem{
+			\wtem{Item1} something something
+			\wtem{Item2} something else
+		}{-4pt}}
+	\mysection{Section2}{}
+	\waybox{Another subsection}{
+		\lipsum[2]
+		\wayitem{
+			\wtem{Something} something
+			\wtem{Else} else
+		}{-4pt}}
+\end{document}
+```
+
+Díky makerům je zdrojový kód přehledný a krátký. Šablona je vhodná pro taháky, poznámky i strukturované studijní materiály.
+
+---
+
+Soubor: texplore/_articles/dokument-ve-blokcich.md
+---
+---
+title: "Dokument ve blocích"
+excerpt: "První pokus o vytvoření LaTeX šablony s vizuálně oddělenými bloky textu. Popis preambule, vlastních příkazů a použití mdframed pro barevné sekce."
+category: "Šablona"
+tags: ["ukázky"]
+date: 2025-06-20
+author: "Autor"
+isFeatured: false
+---
+
+Toto byl první pokus o vytvoření dokumentu v LaTeXu, kde byl text řazen do vizuálně oddělených bloků. Výsledek vypadal natolik dobře, že z něj vznikl další template pro běžné použití.
+
+## Preambule
+
+```latex
+\documentclass{article}
+\usepackage[czech]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{nopageno}
+\usepackage{xcolor}
+\usepackage[enable]{darkmode}
+\usepackage{mdframed}
+\usepackage{lmodern}
+\usepackage[fixed]{fontawesome5}
+```
+
+- `\documentclass{article}`: klasická třída pro články a krátké dokumenty.
+- `\usepackage[czech]{babel}`: podpora českého jazyka.
+- `\usepackage{geometry}`: nastavení rozměrů stránky, A4 s 2cm okraji.
+- `\usepackage{nopageno}`: zamezení číslování stránek (u jednostránkových dokumentů zbytečné).
+- `\usepackage[enable]{darkmode}`: tmavé pozadí vhodné pro čtení na monitoru.
+- `\usepackage{mdframed}`: prostředí pro rámované a podbarvené boxy.
+- `\usepackage{lmodern}`: moderní font Latin Modern.
+- `\usepackage[fixed]{fontawesome5}`: ikony (zde přežitek z experimentů se šipkami).
+
+UTF-8 kódování není explicitně nastaveno, protože u LuaLaTeX kompilátoru je nepraktické.
+
+## Vlastní příkazy
+
+```latex
+\setlist[itemize]{label=\textcolor{cyan}{$\hookrightarrow$}}
+
+\definecolor{DP}{HTML}{293133}
+
+\NewDocumentCommand{\wextbf}{m}{%
+	{\vspace{-6pt}\hspace{-7pt}\noindent\colorbox{cyan}{\color{DP}\textbf{#1}}}
+}
+
+\NewDocumentCommand{\textbw}{m}{%
+	{\color{cyan}{#1}}
+}
+
+\NewDocumentCommand{\wemph}{m}{%
+	{\color{cyan}\emph{#1}}
+}
+
+\newcommand{\mysection}[2]{
+	\setlength\fboxsep{4pt}
+	\section*{\colorbox{DP}{\makebox[\dimexpr\textwidth-2\fboxsep\relax]{\color{cyan}#1\hfill#2}}}\vspace{-4pt}
+}
+```
+
+- `\setlist`: nahrazuje klasickou odrážku azurovou šipkou `$\hookrightarrow$`.
+- `DP` (Dark Paper): barva `#293133`, tmavé pozadí sloučené s barvou stránky.
+- `\wextbf`: tučný text v azurovém čtverci s barvou textu `DP`.
+- `\textbw`: text zvýrazněný azurovou barvou.
+- `\wemph`: kurzíva v azurové barvě.
+- `\mysection`: nečíslovaná sekce přes celou šířku stránky, tmavé pozadí, azurový text.
+
+## Obsah dokumentu
+
+Velikost textu je nastavena na 10pt bez odsazení odstavců:
+
+```latex
+\begin{document}
+\fontsize{10pt}{10pt}\selectfont
+\setlength\parindent{0em}
+```
+
+### Blok textu pomocí mdframed
+
+```latex
+\begin{mdframed}[backgroundcolor=DP,
+	linecolor=cyan,
+	linewidth=2pt,
+	innertopmargin=5pt,
+	innerbottommargin=5pt,
+	innerleftmargin=5pt,
+	innerrightmargin=5pt]\color{white}
+	Obsah bloku...
+\end{mdframed}
+```
+
+Parametry:
+- `backgroundcolor=DP`: shodné pozadí s barvou stránky.
+- `linecolor=cyan`: azurový okraj.
+- `linewidth=2pt`: tloušťka okraje.
+- `inner*margin=5pt`: vnitřní odsazení textu.
+- `\color{white}`: barva textu uvnitř boxu.
+
+### Itemize prostředí
+
+```latex
+\begin{itemize}[leftmargin=*]\setlength\itemsep{-4pt}
+	\item \textbw{Psychologický realismus} -- Hluboká analýza vnitřních konfliktů...
+\end{itemize}
+```
+
+Bez odsazení od levého okraje a se zúženými mezerami mezi položkami (`\itemsep{-4pt}`).
+
+## Výsledek
+
+Tento dokument sloužil jako základ pro další vývoj. Ukázalo se, že kombinace tmavého režimu, barevných bloků a vlastních příkazů vytváří přehledné a esteticky příjemné dokumenty vhodné pro poznámky, taháky i studijní materiály.
+
 ---
 

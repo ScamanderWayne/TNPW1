@@ -1,4 +1,3 @@
-
 ---
 title: "Nejlepší editory pro LaTeX"
 excerpt: "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci."
@@ -6,6 +5,8 @@ category: "Editor"
 date: 2025-06-12
 author: "Autor"
 isFeatured: false
+tags:
+  - tutoriály
 ---
 
 Výběr správného editoru LaTeXu může výrazně usnadnit tvorbu dokumentů. Tento článek srovnává populární editory – TeXworks, TeXstudio, Overleaf a VS Code – a pomůže vybrat ten nejlepší.

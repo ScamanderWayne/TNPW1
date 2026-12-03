@@ -5,6 +5,8 @@ category: "Úvod"
 date: 2025-06-17
 author: "Autor"
 isFeatured: true
+tags:
+  - tutoriály
 ---
 
 LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů, jako je Microsoft Word, LaTeX odděluje obsah od formátování – píšete text a příkazy, které definují strukturu a vzhled, a LaTeX se postará o perfektní výsledek. Je založen na jazyce TeX, který vytvořil Donald Knuth v roce 1978, a je oblíbený zejména v akademickém prostředí, technických oborech a všude tam, kde je kladen důraz na kvalitu a přesnost.
