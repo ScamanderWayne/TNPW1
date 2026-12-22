@@ -1,0 +1,20 @@
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+
+group :jekyll_plugins do
+  # Zde můžeš přidávat pluginy, např.:
+  # gem "jekyll-feed", "~> 0.12"
+end
+
+# Windows a JRuby potřebují tyto závislosti
+platforms :mingw, :x64_mingw, :mswin, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+end
+
+# Performance-booster pro sledování změn na Windows
+gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
+
+# Lockfile pro http_parser.rb při problémech s předinstalovanou verzí na JRuby
+gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]

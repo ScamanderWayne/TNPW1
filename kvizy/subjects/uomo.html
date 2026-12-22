@@ -1,0 +1,19 @@
+---
+layout: default
+title: "UOMO Kvíz"
+subject: UOMO
+---
+
+<h1>UOMO – Úvod do organizace a managementu</h1>
+
+<div id="quiz-app" data-subject="{{ page.subject }}">
+  <div id="question-container">
+    <div id="question-text">Načítání otázky...</div>
+    <div id="question-image"></div>
+    <div id="options-list"></div>
+    <div id="feedback"></div>
+    <button id="next-btn" style="display:none;">Další otázka</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>

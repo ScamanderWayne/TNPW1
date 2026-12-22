@@ -1,0 +1,15 @@
+title: "FIM Kvíz"
+description: "Kvízové otázky pro předměty UHK FIM"
+baseurl: ""
+url: ""
+
+collections:
+  questions:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: "questions"
+    values:
+      layout: "default"

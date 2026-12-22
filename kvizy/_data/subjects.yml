@@ -1,0 +1,8 @@
+- name: UOMO
+  full_name: "Úvod do organizace a managementu"
+- name: MIEK
+  full_name: "Management informačních a ekonomických systémů"
+- name: PRIPO
+  full_name: "Právo pro informatiky a podnikatele"
+- name: ZMI1
+  full_name: "Základy managementu I"
