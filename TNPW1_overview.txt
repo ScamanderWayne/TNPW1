@@ -1,0 +1,3545 @@
+TNPW1
+
+Filetree:
+
+C:\Users\alibi\TNPW1
+|-- kvizy
+|   |-- _data
+|   |   \-- subjects.yml
+|   |-- _includes
+|   |   \-- sidebar.html
+|   |-- _layouts
+|   |   \-- default.html
+|   |-- _questions
+|   |   |-- miek-01.md
+|   |   |-- miek-02.md
+|   |   |-- pripo-01.md
+|   |   |-- pripo-02.md
+|   |   |-- uomo-01.md
+|   |   |-- uomo-02.md
+|   |   |-- zmi1-01.md
+|   |   \-- zmi1-02.md
+|   |-- assets
+|   |   |-- css
+|   |   |   \-- style.css
+|   |   \-- js
+|   |       \-- quiz.js
+|   |-- subjects
+|   |   |-- miek.html
+|   |   |-- pripo.html
+|   |   |-- uomo.html
+|   |   \-- zmi1.html
+|   |-- _config.yml
+|   |-- Gemfile
+|   |-- index.html
+|   \-- questions.json
+|-- texplore
+|   |-- .bundle
+|   |   \-- config
+|   |-- _articles
+|   |   |-- co-je-latex.md
+|   |   |-- dokument-ve-blokcich.md
+|   |   |-- editory.md
+|   |   |-- sablona-bloky.md
+|   |   |-- seznam-literatury.md
+|   |   \-- zacatek.md
+|   |-- _data
+|   |   |-- faq.json
+|   |   \-- navigation.json
+|   |-- _includes
+|   |   \-- components
+|   |       |-- Button.html
+|   |       |-- ContentCard.html
+|   |       |-- FAQItem.html
+|   |       |-- HeaderNav.html
+|   |       \-- Hero.html
+|   |-- _layouts
+|   |   |-- article.html
+|   |   \-- default.html
+|   |-- assets
+|   |   |-- css
+|   |   |   |-- components
+|   |   |   |   |-- button.css
+|   |   |   |   |-- card.css
+|   |   |   |   |-- faq.css
+|   |   |   |   |-- form.css
+|   |   |   |   |-- header.css
+|   |   |   |   \-- hero.css
+|   |   |   |-- layers
+|   |   |   |   |-- base.css
+|   |   |   |   |-- reset.css
+|   |   |   |   |-- tokens.css
+|   |   |   |   \-- utilities.css
+|   |   |   \-- styles.css
+|   |   \-- js
+|   |       \-- main.js
+|   |-- _config.yml
+|   |-- faq.md
+|   |-- Gemfile
+|   |-- Gemfile.lock
+|   |-- index.md
+|   |-- o-projektu.md
+|   |-- tutoriály.md
+|   \-- ukázky.md
+\-- TPW-pseudoprompt.txt
+
+Obsah souboru:
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_config.yml
+---
+title: "FIM Kvíz"
+description: "Kvízové otázky pro předměty UHK FIM"
+baseurl: ""
+url: ""
+
+collections:
+  questions:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: "questions"
+    values:
+      layout: "default"
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_data\subjects.yml
+---
+- name: UOMO
+  full_name: "Úvod do organizace a managementu"
+- name: MIEK
+  full_name: "Management informačních a ekonomických systémů"
+- name: PRIPO
+  full_name: "Právo pro informatiky a podnikatele"
+- name: ZMI1
+  full_name: "Základy managementu I"
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_includes\sidebar.html
+---
+<aside class="sidebar">
+  <h2><a href="{{ '/' | relative_url }}">FIM Kvíz</a></h2>
+  <nav>
+    <h3>Předměty</h3>
+    <ul>
+      <li><a href="{{ '/subjects/uomo.html' | relative_url }}">UOMO</a></li>
+      <li><a href="{{ '/subjects/miek.html' | relative_url }}">MIEK</a></li>
+      <li><a href="{{ '/subjects/pripo.html' | relative_url }}">PRIPO</a></li>
+      <li><a href="{{ '/subjects/zmi1.html' | relative_url }}">ZMI1</a></li>
+    </ul>
+  </nav>
+</aside>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_layouts\default.html
+---
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} – {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="wrapper">
+    {% include sidebar.html %}
+    <main class="content">
+      {{ content }}
+    </main>
+  </div>
+</body>
+</html>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\miek-01.md
+---
+---
+subject: MIEK
+question: "Která vrstva OSI modelu zajišťuje spolehlivý přenos dat mezi koncovými uzly?"
+image: "/assets/images/osi-model.png"
+options:
+  A: "Aplikační vrstva"
+  B: "Transportní vrstva"
+  C: "Síťová vrstva"
+  D: "Linková vrstva"
+correct: "B"
+explanation: "Transportní vrstva (4. vrstva OSI) zajišťuje end-to-end spolehlivý přenos dat."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\miek-02.md
+---
+---
+subject: MIEK
+question: "Jaký je hlavní rozdíl mezi CRM a ERP systémy?"
+image: ""
+options:
+  A: "CRM se zaměřuje na zákazníky, ERP na celkové řízení podnikových zdrojů"
+  B: "CRM je určeno pouze pro marketing"
+  C: "ERP je pouze účetní software"
+  D: "CRM a ERP jsou identické systémy"
+correct: "A"
+explanation: "CRM (Customer Relationship Management) se zaměřuje na vztahy se zákazníky, zatímco ERP (Enterprise Resource Planning) integruje různé podnikové procesy."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\pripo-01.md
+---
+---
+subject: PRIPO
+question: "Který zákon upravuje ochranu osobních údajů v ČR?"
+image: ""
+options:
+  A: "Občanský zákoník"
+  B: "Zákon o ochraně osobních údajů (GDPR implementace)"
+  C: "Živnostenský zákon"
+  D: "Zákon o dani z přidané hodnoty"
+correct: "B"
+explanation: "V ČR je ochrana osobních údajů upravena zákonem č. 110/2019 Sb., který implementuje GDPR."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\pripo-02.md
+---
+---
+subject: PRIPO
+question: "Co je to 'know-how' v kontextu práva?"
+image: ""
+options:
+  A: "Osobní údaj zaměstnance"
+  B: "Právo na ochranu spotřebitele"
+  C: "Neveřejné technické znalosti a zkušenosti podniku"
+  D: "Veřejný úřední záznam"
+correct: "C"
+explanation: "Know-how představuje praktické know-how a technické zkušenosti, které nejsou veřejně známé."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\uomo-01.md
+---
+---
+subject: UOMO
+question: "Který z následujících principů je spojen s Fayolem?"
+image: ""
+options:
+  A: "Dělba práce"
+  B: "Teorie X a Y"
+  C: "Maslowova hierarchie potřeb"
+  D: "BPR (Business Process Reengineering)"
+correct: "A"
+explanation: "Henri Fayol formuloval 14 principů managementu, mezi které patří i dělba práce."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\uomo-02.md
+---
+---
+subject: UOMO
+question: "Co je hlavním cílem organizační struktury?"
+image: ""
+options:
+  A: "Zvýšit počet zaměstnanců"
+  B: "Zajistit řádné plnění cílů organizace"
+  C: "Snížit náklady na marketing"
+  D: "Zrušit hierarchii"
+correct: "B"
+explanation: "Organizační struktura definuje vztahy a pravomoci tak, aby se efektivně dosahovalo cílů organizace."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\zmi1-01.md
+---
+---
+subject: ZMI1
+question: "Co je SWOT analýza?"
+image: ""
+options:
+  A: "Metoda hodnocení finančních výkazů"
+  B: "Analýza silných a slabých stránek, příležitostí a hrozeb"
+  C: "Technika řízení projektů"
+  D: "Software pro účetnictví"
+correct: "B"
+explanation: "SWOT je analytická metoda používaná ve strategickém managementu pro hodnocení interních a externích faktorů."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\_questions\zmi1-02.md
+---
+---
+subject: ZMI1
+question: "Který z následujících je příklem externího faktoru v SWOT analýze?"
+image: ""
+options:
+  A: "Kvalifikovaní zaměstnanci"
+  B: "Silná značka"
+  C: "Nový konkurent na trhu"
+  D: "Moderní technologie ve vlastnictví firmy"
+correct: "C"
+explanation: "Nový konkurent je externí faktor (hrozba), protože firma ho nemůže přímo ovlivnit."
+---
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\assets\css\style.css
+---
+/* Základní reset a layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.sidebar h2 a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.sidebar h3 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #34495e;
+  padding-bottom: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 8px;
+}
+
+.sidebar a {
+  color: #bdc3c7;
+  text-decoration: none;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #34495e;
+  color: #fff;
+}
+
+/* Hlavní obsah */
+.content {
+  flex: 1;
+  padding: 40px;
+  max-width: 900px;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.content p {
+  margin-bottom: 15px;
+}
+
+.content ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+/* Kvíz */
+#quiz-app {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-top: 20px;
+}
+
+#question-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+#question-image {
+  margin-bottom: 20px;
+}
+
+#question-image img {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+#options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#options-list button {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  background-color: #ecf0f1;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#options-list button:hover:not(:disabled) {
+  background-color: #d5dbdb;
+  border-color: #95a5a6;
+}
+
+#options-list button:disabled {
+  cursor: default;
+  opacity: 0.95;
+}
+
+#feedback {
+  margin-bottom: 20px;
+  font-weight: 500;
+  min-height: 24px;
+}
+
+#next-btn {
+  padding: 10px 24px;
+  font-size: 1rem;
+  background-color: #2980b9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#next-btn:hover {
+  background-color: #1c5985;
+}
+
+/* Responzivita */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .content {
+    padding: 20px;
+  }
+}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\assets\js\quiz.js
+---
+document.addEventListener('DOMContentLoaded', () => {
+  const app = document.getElementById('quiz-app');
+  if (!app) return;
+
+  const subject = app.dataset.subject;
+  const questionText = document.getElementById('question-text');
+  const questionImage = document.getElementById('question-image');
+  const optionsList = document.getElementById('options-list');
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next-btn');
+
+  let allQuestions = [];
+  let currentQuestion = null;
+
+  // Zjistíme relativní cestu k questions.json podle aktuálního umístění
+  const basePath = document.querySelector('script[src*="quiz.js"]').src
+    .replace(/\/assets\/js\/quiz\.js$/, '');
+  const jsonUrl = basePath + '/questions.json';
+
+  fetch(jsonUrl)
+    .then(r => {
+      if (!r.ok) throw new Error('Nepodařilo se načíst otázky');
+      return r.json();
+    })
+    .then(data => {
+      allQuestions = data.filter(q => q.subject === subject);
+      if (allQuestions.length === 0) {
+        questionText.textContent = 'Zatím zde nejsou žádné otázky pro tento předmět.';
+        return;
+      }
+      loadRandomQuestion();
+    })
+    .catch(err => {
+      questionText.textContent = 'Chyba při načítání otázek: ' + err.message;
+    });
+
+  function loadRandomQuestion() {
+    feedback.innerHTML = '';
+    nextBtn.style.display = 'none';
+    optionsList.innerHTML = '';
+    questionImage.innerHTML = '';
+
+    const idx = Math.floor(Math.random() * allQuestions.length);
+    currentQuestion = allQuestions[idx];
+
+    questionText.textContent = currentQuestion.question;
+
+    if (currentQuestion.image && currentQuestion.image.trim() !== '') {
+      const img = document.createElement('img');
+      img.src = currentQuestion.image;
+      img.alt = 'Obrázek k otázce';
+      questionImage.appendChild(img);
+    }
+
+    const opts = currentQuestion.options;
+    Object.keys(opts).forEach(key => {
+      const btn = document.createElement('button');
+      btn.textContent = key + ': ' + opts[key];
+      btn.dataset.option = key;
+      btn.addEventListener('click', () => checkAnswer(key, btn));
+      optionsList.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selectedKey, selectedBtn) {
+    const buttons = optionsList.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+
+    const correctKey = currentQuestion.correct;
+
+    if (selectedKey === correctKey) {
+      selectedBtn.style.backgroundColor = '#4caf50';
+      selectedBtn.style.borderColor = '#388e3c';
+      selectedBtn.style.color = '#fff';
+      feedback.innerHTML = '<span style="color:#4caf50; font-weight:bold;">Správně!</span>';
+    } else {
+      selectedBtn.style.backgroundColor = '#f44336';
+      selectedBtn.style.borderColor = '#c62828';
+      selectedBtn.style.color = '#fff';
+      feedback.innerHTML = '<span style="color:#f44336; font-weight:bold;">Špatně.</span> Správná odpověď je zvýrazněna zeleně.';
+      const correctBtn = optionsList.querySelector('button[data-option="' + correctKey + '"]');
+      if (correctBtn) {
+        correctBtn.style.backgroundColor = '#4caf50';
+        correctBtn.style.borderColor = '#388e3c';
+        correctBtn.style.color = '#fff';
+      }
+    }
+
+    if (currentQuestion.explanation) {
+      const expl = document.createElement('p');
+      expl.style.marginTop = '10px';
+      expl.textContent = currentQuestion.explanation;
+      feedback.appendChild(expl);
+    }
+
+    nextBtn.style.display = 'inline-block';
+  }
+
+  nextBtn.addEventListener('click', loadRandomQuestion);
+});
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\Gemfile
+---
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+
+group :jekyll_plugins do
+  # Zde můžeš přidávat pluginy, např.:
+  # gem "jekyll-feed", "~> 0.12"
+end
+
+# Windows a JRuby potřebují tyto závislosti
+platforms :mingw, :x64_mingw, :mswin, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+end
+
+# Performance-booster pro sledování změn na Windows
+gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
+
+# Lockfile pro http_parser.rb při problémech s předinstalovanou verzí na JRuby
+gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\index.html
+---
+---
+layout: default
+title: "Úvod"
+---
+
+<h1>Vítej ve FIM Kvízu!</h1>
+
+<p>
+  Tento web slouží jako procvičovací kvíz pro studenty <strong>UHK FIM</strong>.
+  Vyber si předmět v sidebaru a začni odpovídat na náhodné otázky.
+</p>
+
+<p>
+  Každá otázka má několik možností. Po kliknutí na odpověď se dozvíš, zda jsi odpověděl správně,
+  a uvidíš vysvětlení. Poté můžeš pokračovat na další náhodnou otázku ze stejného předmětu.
+</p>
+
+<h2>Jak to funguje?</h2>
+<ul>
+  <li>Postranní panel vlevo obsahuje odkazy na jednotlivé předměty.</li>
+  <li>Klikni na předmět, otevře se stránka s náhodnou otázkou.</li>
+  <li>Otázky se načítají dynamicky pomocí JavaScriptu z JSON souboru generovaného Jekyllem.</li>
+  <li>Obrázek se zobrazí pouze tehdy, pokud je u otázky uveden.</li>
+</ul>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\questions.json
+---
+---
+layout: null
+---
+[
+{% for q in site.questions %}
+  {
+    "subject": {{ q.subject | jsonify }},
+    "question": {{ q.question | jsonify }},
+    "image": {{ q.image | jsonify }},
+    "options": {{ q.options | jsonify }},
+    "correct": {{ q.correct | jsonify }},
+    "explanation": {{ q.explanation | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\subjects\miek.html
+---
+---
+layout: default
+title: "MIEK Kvíz"
+subject: MIEK
+---
+
+<h1>MIEK – Management informačních a ekonomických systémů</h1>
+
+<div id="quiz-app" data-subject="{{ page.subject }}">
+  <div id="question-container">
+    <div id="question-text">Načítání otázky...</div>
+    <div id="question-image"></div>
+    <div id="options-list"></div>
+    <div id="feedback"></div>
+    <button id="next-btn" style="display:none;">Další otázka</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\subjects\pripo.html
+---
+---
+layout: default
+title: "PRIPO Kvíz"
+subject: PRIPO
+---
+
+<h1>PRIPO – Právo pro informatiky a podnikatele</h1>
+
+<div id="quiz-app" data-subject="{{ page.subject }}">
+  <div id="question-container">
+    <div id="question-text">Načítání otázky...</div>
+    <div id="question-image"></div>
+    <div id="options-list"></div>
+    <div id="feedback"></div>
+    <button id="next-btn" style="display:none;">Další otázka</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\subjects\uomo.html
+---
+---
+layout: default
+title: "UOMO Kvíz"
+subject: UOMO
+---
+
+<h1>UOMO – Úvod do organizace a managementu</h1>
+
+<div id="quiz-app" data-subject="{{ page.subject }}">
+  <div id="question-container">
+    <div id="question-text">Načítání otázky...</div>
+    <div id="question-image"></div>
+    <div id="options-list"></div>
+    <div id="feedback"></div>
+    <button id="next-btn" style="display:none;">Další otázka</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\kvizy\subjects\zmi1.html
+---
+---
+layout: default
+title: "ZMI1 Kvíz"
+subject: ZMI1
+---
+
+<h1>ZMI1 – Základy managementu I</h1>
+
+<div id="quiz-app" data-subject="{{ page.subject }}">
+  <div id="question-container">
+    <div id="question-text">Načítání otázky...</div>
+    <div id="question-image"></div>
+    <div id="options-list"></div>
+    <div id="feedback"></div>
+    <button id="next-btn" style="display:none;">Další otázka</button>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/quiz.js' | relative_url }}"></script>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\.bundle\config
+---
+---
+BUNDLE_PATH: ~/.gem/ruby
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\co-je-latex.md
+---
+---
+layout: article
+title: "Co je LaTeX"
+excerpt: "LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů LaTeX odděluje obsah od formátování."
+category: "Úvod"
+date: 2025-06-17
+author: "Autor"
+isFeatured: true
+tags:
+  - tutoriály
+---
+
+LaTeX je sázecí systém používaný pro tvorbu profesionálních dokumentů, jako jsou vědecké články, knihy, prezentace nebo životopisy. Na rozdíl od běžných textových editorů, jako je Microsoft Word, LaTeX odděluje obsah od formátování – píšete text a příkazy, které definují strukturu a vzhled, a LaTeX se postará o perfektní výsledek. Je založen na jazyce TeX, který vytvořil Donald Knuth v roce 1978, a je oblíbený zejména v akademickém prostředí, technických oborech a všude tam, kde je kladen důraz na kvalitu a přesnost.
+
+## K čemu se LaTeX používá
+
+LaTeX je ideální pro dokumenty, které vyžadují složité formátování, matematické výrazy nebo konzistentní vzhled. Mezi hlavní oblasti použití patří:
+
+- **Vědecké články**: Díky balíčku `amsmath` umožňuje LaTeX psát složité rovnice s lehkostí a přesností.
+- **Knihy a skripta**: Třída `book` nabízí automatické generování obsahu, rejstříků a číslování kapitol.
+- **Prezentace**: S balíčkem `Beamer` vytvoříte profesionální slidy bez zbytečného klikání.
+- **Životopisy**: Šablony jako `moderncv` nabízejí elegantní a přehledné formáty.
+- **Tabulky a grafika**: Balíčky jako `booktabs` nebo `tikz` umožňují vytvářet přesné tabulky a diagramy.
+
+LaTeX je zdarma, open-source a funguje na všech platformách (Windows, macOS, Linux). Podporuje také češtinu díky balíčku `babel`.
+
+## Proč je LaTeX lepší než Word
+
+Microsoft Word je sice rozšířený, ale v mnoha ohledech za LaTeXem zaostává. Zde je několik důvodů:
+
+- **Kvalita sazby**: LaTeX automaticky optimalizuje rozložení textu, řádkování a odstavce, zatímco Word často produkuje nekonzistentní a neestetické výsledky.
+- **Matematické výrazy**: Psaní rovnic ve Wordu je pomalé a výsledky vypadají amatérsky. LaTeX je standardem pro matematiku a fyziku.
+- **Konzistence**: LaTeX používá šablony a příkazy, které zaručují jednotný vzhled. Ve Wordu se formátování často rozpadá při větších dokumentech.
+- **Velké dokumenty**: LaTeX zvládá stovky stran, automatické odkazy, obsahy a rejstříky bez problémů. Word se u dlouhých dokumentů zpomaluje a padá.
+- **Cena**: LaTeX je zcela zdarma, zatímco Word vyžaduje drahé licence nebo předplatné.
+- **Přizpůsobitelnost**: LaTeX umožňuje vytvořit vlastní šablony a příkazy, což je ve Wordu prakticky nemožné.
+- **Spolehlivost**: LaTeX dokumenty vypadají stejně na všech zařízeních a verzích. Word trpí problémy s kompatibilitou mezi verzemi a platformami.
+
+Další výhodou je, že LaTeX je textový systém, takže dokumenty lze psát v jakémkoli editoru a spravovat je verzovacími systémy jako Git. Word naopak ukládá soubory v proprietárním formátu, což komplikuje automatizaci.
+
+## Závěr
+
+LaTeX je mocný nástroj pro každého, kdo chce vytvářet profesionální dokumenty bez kompromisů. Ať už jste student, vědec, nebo jen někdo, kdo má dost nekvalitního formátování ve Wordu, LaTeX vám ušetří čas, nervy a peníze. Začněte s jednoduchým dokumentem a objevte, proč je LaTeX standardem v mnoha oborech!
+
+## Přečtěte si více
+
+**Česky:**
+- LaTeX pro začátečníky – Úvod do LaTeXu od MUNI.
+- CZ LaTeX – Česká TeXová komunita, dokumentace a tipy.
+
+**Anglicky:**
+- Overleaf Documentation – Komplexní průvodce pro začátečníky i pokročilé.
+- CTAN – Oficiální repozitář balíčků a dokumentace.
+- The LaTeX Wikibook – Podrobný tutoriál v angličtině.
+- TeX Stack Exchange – Komunitní fórum pro řešení problémů.
+
+**Knihy:**
+- "The LaTeX Companion" (Frank Mittelbach, Michel Goossens) – Podrobná příručka.
+- "Guide to LaTeX" (Helmut Kopka, Patrick W. Daly) – Praktický úvod.
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\dokument-ve-blokcich.md
+---
+---
+layout: article
+title: "Dokument ve blocích"
+excerpt: "První pokus o vytvoření LaTeX šablony s vizuálně oddělenými bloky textu. Popis preambule, vlastních příkazů a použití mdframed pro barevné sekce."
+category: "Šablona"
+tags: ["ukázky"]
+date: 2025-06-20
+author: "Autor"
+isFeatured: false
+---
+
+{% raw %}
+
+Toto byl první pokus o vytvoření dokumentu v LaTeXu, kde byl text řazen do vizuálně oddělených bloků. Výsledek vypadal natolik dobře, že z něj vznikl další template pro běžné použití.
+
+## Preambule
+
+```latex
+\documentclass{article}
+\usepackage[czech]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{nopageno}
+\usepackage{xcolor}
+\usepackage[enable]{darkmode}
+\usepackage{mdframed}
+\usepackage{lmodern}
+\usepackage[fixed]{fontawesome5}
+```
+
+- `\documentclass{article}`: klasická třída pro články a krátké dokumenty.
+- `\usepackage[czech]{babel}`: podpora českého jazyka.
+- `\usepackage{geometry}`: nastavení rozměrů stránky, A4 s 2cm okraji.
+- `\usepackage{nopageno}`: zamezení číslování stránek (u jednostránkových dokumentů zbytečné).
+- `\usepackage[enable]{darkmode}`: tmavé pozadí vhodné pro čtení na monitoru.
+- `\usepackage{mdframed}`: prostředí pro rámované a podbarvené boxy.
+- `\usepackage{lmodern}`: moderní font Latin Modern.
+- `\usepackage[fixed]{fontawesome5}`: ikony (zde přežitek z experimentů se šipkami).
+
+UTF-8 kódování není explicitně nastaveno, protože u LuaLaTeX kompilátoru je nepraktické.
+
+## Vlastní příkazy
+
+```latex
+\setlist[itemize]{label=\textcolor{cyan}{$\hookrightarrow$}}
+
+\definecolor{DP}{HTML}{293133}
+
+\NewDocumentCommand{\wextbf}{m}{%
+	{\vspace{-6pt}\hspace{-7pt}\noindent\colorbox{cyan}{\color{DP}\textbf{#1}}}
+}
+
+\NewDocumentCommand{\textbw}{m}{%
+	{\color{cyan}{#1}}
+}
+
+\NewDocumentCommand{\wemph}{m}{%
+	{\color{cyan}\emph{#1}}
+}
+
+\newcommand{\mysection}[2]{
+	\setlength\fboxsep{4pt}
+	\section*{\colorbox{DP}{\makebox[\dimexpr\textwidth-2\fboxsep\relax]{\color{cyan}#1\hfill#2}}}\vspace{-4pt}
+}
+```
+
+- `\setlist`: nahrazuje klasickou odrážku azurovou šipkou `$\hookrightarrow$`.
+- `DP` (Dark Paper): barva `#293133`, tmavé pozadí sloučené s barvou stránky.
+- `\wextbf`: tučný text v azurovém čtverci s barvou textu `DP`.
+- `\textbw`: text zvýrazněný azurovou barvou.
+- `\wemph`: kurzíva v azurové barvě.
+- `\mysection`: nečíslovaná sekce přes celou šířku stránky, tmavé pozadí, azurový text.
+
+## Obsah dokumentu
+
+Velikost textu je nastavena na 10pt bez odsazení odstavců:
+
+```latex
+\begin{document}
+\fontsize{10pt}{10pt}\selectfont
+\setlength\parindent{0em}
+```
+
+### Blok textu pomocí mdframed
+
+```latex
+\begin{mdframed}[backgroundcolor=DP,
+	linecolor=cyan,
+	linewidth=2pt,
+	innertopmargin=5pt,
+	innerbottommargin=5pt,
+	innerleftmargin=5pt,
+	innerrightmargin=5pt]\color{white}
+	Obsah bloku...
+\end{mdframed}
+```
+
+Parametry:
+- `backgroundcolor=DP`: shodné pozadí s barvou stránky.
+- `linecolor=cyan`: azurový okraj.
+- `linewidth=2pt`: tloušťka okraje.
+- `inner*margin=5pt`: vnitřní odsazení textu.
+- `\color{white}`: barva textu uvnitř boxu.
+
+### Itemize prostředí
+
+```latex
+\begin{itemize}[leftmargin=*]\setlength\itemsep{-4pt}
+	\item \textbw{Psychologický realismus} -- Hluboká analýza vnitřních konfliktů...
+\end{itemize}
+```
+
+Bez odsazení od levého okraje a se zúženými mezerami mezi položkami (`\itemsep{-4pt}`).
+
+## Výsledek
+
+Tento dokument sloužil jako základ pro další vývoj. Ukázalo se, že kombinace tmavého režimu, barevných bloků a vlastních příkazů vytváří přehledné a esteticky příjemné dokumenty vhodné pro poznámky, taháky i studijní materiály.
+
+{% endraw %}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\editory.md
+---
+---
+layout: article
+title: "Nejlepší editory pro LaTeX"
+excerpt: "Přehled editorů pro psaní LaTeXu s výhodami a nevýhodami. Od online nástrojů po desktopová IDE – najděte ten pravý pro vaši práci."
+category: "Editor"
+date: 2025-06-12
+author: "Autor"
+isFeatured: false
+tags:
+  - tutoriály
+---
+
+Výběr správného editoru LaTeXu může výrazně usnadnit tvorbu dokumentů. Tento článek srovnává populární editory – TeXworks, TeXstudio, Overleaf a VS Code – a pomůže vybrat ten nejlepší.
+
+## Proč je editor důležitý?
+
+Editor LaTeXu poskytuje prostředí pro psaní, kompilaci a náhled dokumentů. Každý editor má své výhody, od jednoduchosti po pokročilé funkce jako autokompletace nebo podpora Gitu.
+
+## Požadavky
+
+- **Nainstalovaný LaTeX**: TeX Live, MacTeX nebo MiKTeX.
+- **Operační systém**: Windows, macOS nebo Linux.
+- **Připojení k internetu**: Pro Overleaf a instalaci některých editorů.
+
+## Přehled editorů
+
+### TeXworks
+
+- **Popis**: Jednoduchý editor, součást TeX Live a MacTeX.
+- **Výhody**: Lehký, intuitivní, ideální pro začátečníky.
+- **Nevýhody**: Omezené funkce, žádná autokompletace.
+- **Instalace**: Automaticky s TeX Live/MacTeX.
+
+### TeXstudio
+
+- **Popis**: Pokročilý editor s mnoha funkcemi.
+- **Výhody**: Autokompletace, zvýraznění syntaxe, podpora šablon.
+- **Nevýhody**: Vyžaduje samostatnou instalaci.
+- **Instalace**: Stáhněte z texstudio.org.
+
+### Overleaf
+
+- **Popis**: Online editor bez nutnosti instalace.
+- **Výhody**: Spolupráce v reálném čase, šablony, podpora češtiny.
+- **Nevýhody**: Závislost na internetu, omezení bezplatného plánu.
+- **Instalace**: Viz Overleaf.
+
+### VS Code s LaTeX Workshop
+
+- **Popis**: Moderní editor s rozšířením LaTeX Workshop.
+- **Výhody**: Přizpůsobitelné, podpora Gitu, pokročilé funkce.
+- **Nevýhody**: Vyžaduje konfiguraci.
+- **Instalace**: Viz Nastavení VS Code pro LaTeX s LaTeX Workshop.
+
+## Srovnání funkcí
+
+| Editor | Jednoduchost | Autokompletace | Online | Spolupráce | Git |
+|--------|-------------|----------------|--------|-----------|-----|
+| TeXworks | Vysoká | Ne | Ne | Ne | Ne |
+| TeXstudio | Střední | Ano | Ne | Ne | Ano |
+| Overleaf | Vysoká | Ano | Ano | Ano | Ano |
+| VS Code | Nízká | Ano | Ne | Ano | Ano |
+
+## Doporučení
+
+- **Začátečníci**: TeXworks nebo Overleaf pro jednoduchost.
+- **Pokročilí uživatelé**: TeXstudio nebo VS Code pro funkce.
+- **Týmová spolupráce**: Overleaf.
+
+## Testovací dokument
+
+Vyzkoušejte libovolný editor:
+
+```latex
+\documentclass[a4paper]{article}
+\usepackage[czech]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\begin{document}
+Toto je testovací dokument vytvořený v editoru LaTeXu!
+\end{document}
+```
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\sablona-bloky.md
+---
+---
+layout: article
+title: "Šablona bloky"
+excerpt: "Vylepšená verze šablony pro dokumenty v blocích. Obsahuje balíček waytex.sty, příkazy waybox, wayitem a waytem pro rychlou tvorbu formátovaných sekcí."
+category: "Šablona"
+tags: ["ukázky"]
+date: 2025-06-21
+author: "Autor"
+isFeatured: false
+---
+
+{% raw %}
+
+Pokračování příspěvku Dokument ve blocích. Původní polofunkční kód byl přepracován do znovupoužitelných maker a přesunut do vlastního balíčku `waytex.sty`. Díky tomu je hlavní soubor čistší a celá šablona lépe přenosná.
+
+## Preambule
+
+```latex
+\documentclass{article}
+\usepackage[czech]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{nopageno}
+\usepackage{xcolor}
+\usepackage[enable]{darkmode}
+\usepackage{mdframed}
+\usepackage{lmodern}
+\usepackage[fixed]{fontawesome5}
+\usepackage{lipsum}
+\usepackage{titlesec}
+```
+
+Oproti původní verzi přibyl balíček `lipsum` pro generování ukázkového textu a `titlesec` pro úpravu odsazení kolem názvů sekcí.
+
+## Nastavení barev a mezer
+
+```latex
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+
+\definecolor{WPP}{HTML}{00FFFF} %cyan
+%\definecolor{WPP}{HTML}{0066CC} %blue
+%\definecolor{WPP}{HTML}{C9A12A} %gold
+%\definecolor{WPP}{HTML}{EC2B2B} %red
+
+\setlist[itemize]{label=\textcolor{WPP}{$\hookrightarrow$}}
+
+\definecolor{DP}{HTML}{293133}
+```
+
+- `\titlespacing*`: maže nadbytečné mezery nad a pod sekcemi.
+- `WPP` (Way Paper Primary): hlavní akcentová barva dokumentu. Poslední definovaná platí, takže odkomentováním řádku se jednoduše změní barevné schéma celého dokumentu.
+- `DP`: barva pozadí, shodná s barvou papíru. Pro světlý mód stačí změnit na `FFFFFF` a vypnout `darkmode`.
+
+## Vlastní příkazy
+
+### Nadpisy a zvýraznění
+
+```latex
+\NewDocumentCommand{\wextbf}{m}{%
+	{\subsection*{\vspace{-6pt}\hspace{-7pt}\noindent\colorbox{WPP}{\color{DP}{#1}}}}
+}
+
+\NewDocumentCommand{\textbw}{m}{%
+	{\color{WPP}{#1}}
+}
+
+\NewDocumentCommand{\wemph}{m}{%
+	{\color{WPP}\emph{#1}}
+}
+```
+
+- `\wextbf`: podsekce v barevném čtverci. Oproti původní verzi využívá `\subsection*` pro lepší strukturu.
+- `\textbw`: barevné zvýraznění textu.
+- `\wemph`: barevná kurzíva.
+
+### Sekce přes celou šířku
+
+```latex
+\NewDocumentCommand{\mysection}{m m}{%
+	\setlength\fboxsep{4pt}
+	\section*{\colorbox{DP}{\makebox[\dimexpr\textwidth-2\fboxsep\relax]{\color{WPP}#1\hfill#2}}}\vspace{-3pt}
+}
+```
+
+První argument je hlavní název, druhý dodatečný text (např. poznámka nebo filtr). Celá sekce je podbarvena barvou `DP` s textem `WPP`.
+
+### Automatický blok waybox
+
+```latex
+\NewDocumentCommand{\waybox}{m m}{%
+\begin{mdframed}[backgroundcolor=DP,%
+	linecolor=WPP,%
+	linewidth=2pt,%
+	innertopmargin=5pt,%
+	innerbottommargin=5pt,%
+	innerleftmargin=5pt,%
+	innerrightmargin=5pt]\color{white}%
+	\wextbf{#1}\par%
+	#2%
+\end{mdframed}%
+}
+```
+
+Do prvního argumentu patří název podsekce (zpracuje se přes `\wextbf`), do druhého obsah bloku. Automaticky vytvoří podbarvený rámeček s azurovým okrajem.
+
+### Seznamy wayitem a waytem
+
+```latex
+\NewDocumentCommand{\wayitem}{m m}{%
+\begin{itemize}[leftmargin=*]\setlength\itemsep{#2}%
+	#1%
+\end{itemize}%
+}
+
+\NewDocumentCommand{\wtem}{m}{%
+\item \textbw{#1} --%
+}
+```
+
+- `\wayitem`: obal pro `itemize`, kde první argument obsahuje položky a druhý řídí mezery mezi nimi.
+- `\wtem`: zjednodušení jedné položky – napíše barevný termín a pomlčku.
+
+## Ukázka použití
+
+```latex
+\begin{document}\fontsize{10pt}{10pt}\selectfont\setlength\parindent{0em}
+	\mysection{Section1}{template darkmode with block function}
+	\waybox{Subsection1}{\lipsum[1]}
+	\waybox{Subsection2}{
+		Some basically random text, but with emphasis \wemph{here} and \wemph{there}.
+		\wayitem{
+			\wtem{Item1} something something
+			\wtem{Item2} something else
+		}{-4pt}}
+	\mysection{Section2}{}
+	\waybox{Another subsection}{
+		\lipsum[2]
+		\wayitem{
+			\wtem{Something} something
+			\wtem{Else} else
+		}{-4pt}}
+\end{document}
+```
+
+Díky makerům je zdrojový kód přehledný a krátký. Šablona je vhodná pro taháky, poznámky i strukturované studijní materiály.
+
+{% endraw %}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\seznam-literatury.md
+---
+---
+layout: article
+title: "Seznam literatury"
+excerpt: "Největší osobní LaTeX projekt – maturitní čtenářský deník. Popis složité šablony FGBook.tex, vlastního balíčku waytex.sty, dark módu a automatického obsahu."
+category: "Projekt"
+tags: ["ukázky"]
+date: 2025-06-22
+author: "Autor"
+isFeatured: false
+---
+
+{% raw %}
+
+V rámci studia si jako každý jiný musí člověk vést čtenářský deník. A tak vznikl tento projekt – největší osobní LaTeX dokument do té doby. Rozdělen je na hlavní soubor `FGBook.tex` a vlastní balíček `waytex.sty`, což byl první pokus o separaci stylů od obsahu.
+
+## Preambule hlavního souboru
+
+```latex
+\documentclass{extarticle}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[czech]{babel}
+\usepackage{csquotes}
+\usepackage{moresize}
+\usepackage{fancyhdr}
+\usepackage[a4paper, left=1cm,right=1cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{fontsize}
+\usepackage{coffeestains}
+\usepackage{waytex}
+\enabledarkmode
+```
+
+- `\documentclass{extarticle}`: rozšířená třída `article` s větším rozsahem velikostí písma.
+- `\usepackage{fontspec}`: nastavení fontu pomocí LuaLaTeXu, hlavní font je Latin Modern Roman.
+- `\usepackage{csquotes}`: správné české uvozovky.
+- `\usepackage{moresize}` a `\usepackage{fontsize}`: rozšířené možnosti velikosti textu.
+- `\usepackage{fancyhdr}`: vlastní zápatí a záhlaví stránek.
+- `\usepackage{wrapfig}`: prostředí pro obtékání textu kolem obrázků či ukázek.
+- `\usepackage{coffeestains}`: vtipný balíček pro přidání skvrn od kávy (volitelné).
+- `\usepackage{waytex}`: vlastní balíček se všemi definicemi a příkazy.
+- `\enabledarkmode`: zapnutí tmavého pozadí.
+
+## Nastavení vzhledu sekcí
+
+```latex
+\titleformat{\part}{\normalfont\Large\bfseries}{\thepart}{}{}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{}{}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection}{}{}
+
+\titlespacing{\part}{0pt}{0pt}{0pt}
+\titlespacing{\section}{0pt}{0pt}{0pt}
+\titlespacing{\subsection}{1em}{0pt}{0pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+```
+
+Formátování nadpisů je zjednodušeno a zbaveno nadbytečných mezer. Odsazení prvního řádku a mezi-odstavcové mezery jsou vynulovány.
+
+## PDF metadata
+
+```latex
+\setauthor{Libor Halík}
+
+\pdfkeywords{maturita, čeština, čtenářské deníky, Shakespeare, Hamlet, ...}
+
+\setpdfmetadata{Povinná literatura k maturitní zkoušce}
+  {Materiály z literatury k maturitní zkoušce, studijní projekt z období 2021 až 2025}
+```
+
+Vlastní příkazy `\setauthor`, `\pdfkeywords` a `\setpdfmetadata` (definované v `waytex.sty`) umožňují nastavit metadata výsledného PDF – autora, klíčová slova, titul a popis.
+
+## Číslování stránek
+
+```latex
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\changefontsize{7pt} \textbfhl{\thepage. stránka}}}
+
+\fancypagestyle{fancyTOC}{
+	\fancyfoot[C]{{\changefontsize{7pt} \TOCBF{\thepage. stránka}}}
+}
+```
+
+Stránky používají vlastní styl `fancy` bez oddělovacích čar. Číslo stránky je v zápatí uprostřed velmi malým písmem (7pt). Pro stránku obsahu existuje variantní styl `fancyTOC` s jinou barvou textu.
+
+## Struktura dokumentu
+
+### Obsah
+
+```latex
+\changefontsize{7pt}
+\wtoc{SEZNAM LIT}{ERATURY}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\textwidth}
+    {\TOCRULE{\rule{\linewidth}{0.4pt}}}\vspace{1em}
+    \footnotesize\TOCBF{Pravidla --} Dodržet \TOCIT{minimální počet literatury}...
+\end{minipage}
+\thispagestyle{fancyTOC}
+\newpage
+```
+
+Název obsahu je předefinován přes `\wtoc` na "SEZNAM LITERATURY". V dolní části stránky jsou pravidla maturity (minimální počet děl, poezie, próza, drama). Příkazy `\TOCBF`, `\TOCIT` a `\TOCRULE` zajišťují barevné formátování textu a linek dle aktuálního režimu (světlý/tmavý).
+
+### Literární historie a díla
+
+```latex
+\bigsection{Světová a česká literatura do konce 18. století}[min. 2 literární díla]
+\drama{Hamlet}{WILLIAM SHAKESPEARE}
+```
+
+- `\bigsection`: nejvyšší úroveň nadpisu (odpovídá `\part`), do obsahu se vloží barevný nadpis s poznámkou v závorce.
+- `\drama`, `\poezie`, `\proza`: příkazy pro konkrétní díla. Automaticky nastavují barvy, vkládají název, autora a metadata do obsahu.
+
+### Ukázka textu a sekce
+
+```latex
+\noindent\begin{wrapfigure}{r}{0.35\textwidth}
+\tiny\subwection{Ukázka z díla:}
+\setlength{\parindent}{3pt}\noindent
+\textsc{Hamlet:} Být nebo nebýt -- to je otázka...
+\end{wrapfigure}
+
+\wection{LITERÁRNÍ HISTORIE}
+\subwection{Politická situace:}
+```
+
+- `wrapfigure`: vloží ukázku textu do horního pravého rohu, obtékaného hlavním textem.
+- `\wection` a `\subwection`: barevné podsekce, jejichž pozadí splývá se stránkou nebo je kontrastní.
+
+## Zajímavé triky
+
+### Skrytí stránky
+
+```latex
+\newcommand{\killpage}{%
+	\AtBeginShipoutNext{%
+		\AtBeginShipoutDiscard
+		\addtocounter{page}{-1}%
+	}%
+}
+```
+
+Příkaz `\killpage` zamezí vytištění následující stránky a opraví číslování, aby se nerozbila čísla stránek v obsahu.
+
+### Podmíněné barvy podle režimu
+
+```latex
+\NewDocumentCommand{\WIDTF}{m m}{\IfDarkModeTF{#1}{#2}}
+```
+
+Zkratka pro `\IfDarkModeTF` z balíčku `darkmode`. Umožňuje definovat dvě varianty barvy/textu – jednu pro tmavý, druhou pro světlý režim.
+
+## Vlastní balíček waytex.sty
+
+Všechny složité definice, příkazy, barvy a formátování jsou uloženy v samostatném souboru `waytex.sty`. Díky tomu je hlavní soubor `FGBook.tex` přehledný a zaměřený pouze na obsah. Balíček lze znovu použít v jiných dokumentech.
+
+## Výsledek
+
+Dokument obsahuje desítky literárních děl, každé na vlastní stránce s jednotným formátováním: nadpis, autor, literárně-historický kontext, ukázka textu, obsah a kompoziční výstavba. Tmavý režim, kompaktní sazba a automatický obsah z něj dělají funkční studijní materiál.
+
+{% endraw %}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_articles\zacatek.md
+---
+---
+layout: article
+title: "Začínáme s LaTeXem"
+excerpt: "Naučte se základy LaTeXu od instalace po vytvoření prvního dokumentu. V tomto tutoriálu projdeme strukturu dokumentu, základní příkazy a tipy pro začátečníky."
+category: "Tutoriál"
+date: 2025-06-10
+author: "Autor"
+isFeatured: false
+tags:
+  - tutoriály
+---
+
+LaTeX je výkonný nástroj pro tvorbu profesionálních dokumentů, od zpráv a esejí po vědecké články a knihy. Pokud píšete v češtině, LaTeX vám umožní snadno zvládnout diakritiku, dělení slov a formátování. Tento článek je určen začátečníkům, kteří chtějí vytvořit svůj první dokument. Provedeme vás potřebným softwarem, nastavením dokumentu, velikostmi písma a papíru, kódováním a základními příkazy pro psaní textu.
+
+## Co potřebujete k začátku
+
+Pro práci s LaTeXem máte dvě hlavní možnosti:
+
+- **Overleaf**: Online editor, který nevyžaduje žádnou instalaci. Stačí se zaregistrovat na overleaf.com, vytvořit nový projekt a začít psát. Ideální pro rychlé testování nebo spolupráci.
+- **Lokální instalace**: Nainstalujte si LaTeX na svůj počítač (např. MiKTeX pro Windows nebo TeX Live pro macOS/Linux) a používejte editor jako TeXworks nebo TeXstudio. Tato varianta je vhodná, pokud chcete pracovat offline nebo potřebujete pokročilé funkce.
+
+Obě možnosti podporují češtinu, pokud správně nastavíte kódování a balíčky.
+
+## Výběr třídy dokumentu (\documentclass)
+
+Třída dokumentu určuje celkovou strukturu vašeho dokumentu. Nejčastější třídy jsou:
+
+- `article`: Pro krátké dokumenty, jako jsou eseje, zprávy nebo vědecké články. Podporuje sekce, podsekce a jednoduché formátování.
+- `report`: Pro delší dokumenty, např. závěrečné práce nebo technické zprávy. Obsahuje kapitoly a automaticky generuje titulní stranu nebo obsah.
+- `book`: Pro knihy nebo rozsáhlé projekty. Má funkce pro střídání levých a pravých stran a podporuje předmluvy nebo rejstříky.
+- `letter`: Pro psaní dopisů s přednastaveným formátem adresy a podpisu.
+
+Příklad nastavení třídy: `\documentclass[a4paper]{article}` vytvoří dokument ve formátu A4 s třídou article.
+
+## Nastavení velikosti papíru a písma
+
+LaTeX umožňuje přizpůsobit velikost papíru a písma přímo v příkazu `\documentclass`. Běžné možnosti pro papír:
+
+- `a4paper`: Standardní formát A4 (210 × 297 mm), vhodný pro většinu dokumentů.
+- `a5paper`: Menší formát A5, často pro brožury.
+- `letterpaper`: Americký formát Letter (8.5 × 11 palců).
+- `legalpaper`: Americký formát Legal (8.5 × 14 palců).
+
+Velikost písma lze nastavit pomocí volby, např. `\documentclass[12pt]{article}`. Možnosti jsou:
+
+- `10pt`: Výchozí velikost, vhodná pro většinu dokumentů.
+- `11pt`: O něco větší, pro lepší čitelnost.
+- `12pt`: Největší běžná velikost, často pro prezentace nebo starší čtenáře.
+
+Příklad: `\documentclass[a4paper,11pt]{report}` vytvoří zprávu na A4 s písmem 11 bodů.
+
+## Kódování: Proč je UTF-8 důležité
+
+LaTeX potřebuje znát kódování textu, aby správně zpracoval české znaky (např. č, š, ž). Nejčastější kódování:
+
+- **UTF-8**: Moderní standard, který podporuje všechny české znaky a je kompatibilní s většinou editorů. Používá se s balíčkem `\usepackage[utf8]{inputenc}`.
+- **Latin2 (ISO-8859-2)**: Starší kódování, méně běžné, používané v některých starých systémech. Vyžaduje `\usepackage[latin2]{inputenc}`.
+- **Windows-1250**: Kódování používané ve starších verzích Windows, dnes zřídka používané.
+
+Doporučuje se vždy používat UTF-8, protože je univerzální a bezproblémové. Ujistěte se, že váš editor (např. TeXstudio nebo Overleaf) je nastaven na ukládání souborů v UTF-8.
+
+## Základní příkazy pro psaní textu
+
+LaTeX nabízí jednoduché příkazy pro formátování odstavců a textu:
+
+- `\par`: Vytvoří nový odstavec s mezerou mezi odstavci. Např. po napsání `Text1.\par Text2.` začne Text2. jako nový odstavec.
+- `\\`: Ukončí řádek a pokračuje na novém řádku bez mezery. Např. `Text1.\\ Text2.` napíše Text2. hned na další řádek.
+- `\newpage`: Vynutí novou stránku, všechen následující text pokračuje na další stránce.
+- `\textbf{text}`: Vytvoří tučný text, např. `\textbf{Ahoj}` vypadá jako **Ahoj**.
+- `\textit{text}`: Vytvoří kurzívu, např. `\textit{Ahoj}` vypadá jako *Ahoj*.
+
+Tyto příkazy umožňují psát čistý a přehledný text bez složitého formátování.
+
+## Jak začít s prvním dokumentem
+
+1. Otevřete Overleaf nebo svůj lokální editor a vytvořte nový soubor.
+2. Nastavte třídu dokumentu, velikost papíru a písma.
+3. Přidejte balíčky pro českou podporu a kódování.
+4. Napište svůj text mezi `\begin{document}` a `\end{document}`.
+5. Zkompilujte dokument pomocí PDFLaTeX (v Overleaf klikněte na "Compile").
+
+## Ukázkový LaTeX kód
+
+```latex
+\documentclass[a4paper,11pt]{article}
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+Ahoj, světe! Toto je můj první dokument v LaTeXu.
+Český text s diakritikou, jako je švejk, funguje bez problémů.\par
+Tento text je v novém odstavci.\\
+Tento řádek je na novém řádku stejného odstavce.
+\textbf{Tučný text} a \textit{kurzíva} pro zvýraznění.
+
+\newpage
+Tento text se zobrazí na nové stránce.
+
+\end{document}
+```
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_config.yml
+---
+---
+title: TeXplore
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
+author: Libor Halík
+baseurl: "/TNPW1"
+url: "https://scamanderwayne.github.io"
+permalink: /:title/
+
+# Jekyll nastavení
+plugins:
+  - jekyll-sitemap
+
+data_dir: _data
+
+collections:
+  articles:
+    output: true
+    permalink: /:name/
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_data\faq.json
+---
+[
+  {
+    "id": "co-je-latex",
+    "question": "Co je LaTeX a proč ho používat?",
+    "answer": "LaTeX je profesionální sázecí systém, který odděluje obsah od formátování. Je ideální pro vědecké práce, diplomové práce, knihy a dokumenty, kde záleží na typografické kvalitě."
+  },
+  {
+    "id": "jak-zacit",
+    "question": "Jak mohu začít s LaTeXem?",
+    "answer": "Nejjednodušší cesta je přes online editor jako Overleaf. Pro lokální instalaci je vhodné použít TeX Live (Windows, Linux) nebo MacTeX (Mac)."
+  },
+  {
+    "id": "kontakt",
+    "question": "Jak mohu kontaktovat autora?",
+    "answer": "Je možné použít kontaktní formulář na stránce O projektu nebo autora najít na GitHubu. Zpětná vazba i nápady na nové tutoriály jsou vítány."
+  }
+]
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_data\navigation.json
+---
+[
+  {"title": "Tutoriály", "url": "/tutoriály"},
+  {"title": "Ukázky", "url": "/ukázky"},
+  {"title": "FAQ", "url": "/faq"},
+  {"title": "O projektu", "url": "/o-projektu"}
+]
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_includes\components\Button.html
+---
+<a 
+  class="button{% if include.variant %} button--{{ include.variant }}{% endif %}{% if include.size %} button--{{ include.size }}{% endif %}" 
+  href="{{ include.url | default: '#' | relative_url }}"
+>
+  {{ include.text }}
+</a>
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_includes\components\ContentCard.html
+---
+<article class="card{% if include.isFeatured %} card--featured{% endif %}{% if include.variant == 'compact' %} card--compact{% endif %}">
+  {% if include.image %}
+  <div class="card__image-wrapper">
+    <img class="card__image" src="{{ include.image }}" alt="" loading="lazy">
+  </div>
+  {% endif %}
+  <div class="card__content">
+    {% if include.category %}
+    <span class="card__tag">{{ include.category }}</span>
+    {% endif %}
+    <h3 class="card__title">
+      <a href="{{ include.url | relative_url }}">{{ include.title }}</a>
+    </h3>
+    {% if include.excerpt %}
+    <p class="card__excerpt">{{ include.excerpt }}</p>
+    {% endif %}
+    {% if include.date or include.author %}
+    <div class="card__meta">
+      {% if include.date %}<time datetime="{{ include.date | date: '%Y-%m-%d' }}">{{ include.date | date: "%d. %m. %Y" }}</time>{% endif %}
+      {% if include.author %}<span>{{ include.author }}</span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</article>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_includes\components\FAQItem.html
+---
+<details class="faq__item"{% if include.open %} open{% endif %}>
+  <summary class="faq__question">
+    <span>{{ include.question }}</span>
+    <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </summary>
+  <div class="faq__answer" id="faq-answer-{{ include.id }}">
+    <p>{{ include.answer }}</p>
+  </div>
+</details>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_includes\components\HeaderNav.html
+---
+<header class="header">
+  <div class="header__container">
+    <a href="{{ '/' | relative_url }}" class="header__logo" aria-label="TeXplore – domů">
+      <svg class="header__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 17l10 5 10-5"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l10 5 10-5"/>
+      </svg>
+      <span>TeXplore</span>
+    </a>
+
+    <nav class="header__nav header__nav--desktop" aria-label="Hlavní navigace">
+      <ul class="header__nav-list" role="menubar">
+        {% for item in site.data.navigation %}
+        <li role="none">
+          <a 
+            href="{{ item.url | relative_url }}"
+            class="header__nav-link{% if page.url == item.url %} header__nav-link--active{% endif %}"
+            role="menuitem"
+            {% if page.url == item.url %}aria-current="page"{% endif %}
+          >
+            {{ item.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <details class="header__hamburger" aria-label="Mobilní navigace">
+      <summary class="header__hamburger-button" aria-label="Otevřít menu">
+        <svg class="header__hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </summary>
+      <nav class="header__nav header__nav--mobile" aria-label="Mobilní navigace">
+        <ul class="header__nav-list">
+          {% for item in site.data.navigation %}
+          <li>
+            <a 
+              href="{{ item.url | relative_url }}"
+              class="header__nav-link{% if page.url == item.url %} header__nav-link--active{% endif %}"
+              {% if page.url == item.url %}aria-current="page"{% endif %}
+            >
+              {{ item.title }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_includes\components\Hero.html
+---
+<section class="hero{% if include.variant %} hero--{{ include.variant }}{% endif %}">
+  <div class="hero__container">
+    <div class="hero__content">
+      <h1 class="hero__title">{{ include.title }}</h1>
+      {% if include.subtitle %}
+      <p class="hero__subtitle">{{ include.subtitle }}</p>
+      {% endif %}
+      {% if include.cta_text %}
+      <div class="hero__actions">
+        {% include components/Button.html text=include.cta_text url=include.cta_url variant="large" %}
+        {% if include.cta_secondary_text %}
+        {% include components/Button.html text=include.cta_secondary_text url=include.cta_secondary_url variant="secondary" %}
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_layouts\article.html
+---
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page.excerpt | strip_html | truncate: 160 }}">
+  <meta name="color-scheme" content="dark">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  {% include components/HeaderNav.html %}
+
+  <main id="main-content">
+    <article class="section article">
+      <div class="container">
+        <div class="article__wrapper">
+          <header class="article__header">
+            {% if page.category %}
+            <span class="card__tag">{{ page.category }}</span>
+            {% endif %}
+            <h1 class="article__title">{{ page.title }}</h1>
+            {% if page.date %}
+            <div class="card__meta">
+              <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d. %m. %Y' }}</time>
+              {% if page.author %}<span>{{ page.author }}</span>{% endif %}
+            </div>
+            {% endif %}
+          </header>
+
+          <div class="article__content">
+            {{ content }}
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="text-center">&copy; 2026 {{ site.title }} – {{ site.author }}. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\_layouts\default.html
+---
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="color-scheme" content="dark">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  {% include components/HeaderNav.html %}
+
+  <main id="main-content">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="text-center">&copy; 2026 {{ site.title }} – {{ site.author }}. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\button.css
+---
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    color: var(--button-text);
+    background-color: var(--button-bg);
+    border-radius: var(--button-radius);
+    border: 2px solid transparent;
+    min-height: 44px;
+    min-width: 44px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .button:hover {
+    background-color: var(--button-bg-hover);
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Varianty */
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: currentColor;
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-primary-subtle);
+  }
+
+  .button--ghost {
+    background-color: transparent;
+    color: var(--color-text);
+  }
+
+  .button--ghost:hover {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .button--small {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-sm);
+  }
+
+  .button--large {
+    padding: var(--space-m) var(--space-lg);
+    font-size: var(--fs-lg);
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\card.css
+---
+@layer components {
+  .card {
+    container-type: inline-size;
+    container-name: card;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card__image-wrapper {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--color-bg-secondary);
+  }
+
+  .card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover .card__image {
+    transform: scale(1.03);
+  }
+
+  .card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    flex: 1;
+  }
+
+  .card__tag {
+    align-self: flex-start;
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--blue-200);
+    background-color: var(--color-primary-subtle);
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card__title {
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.3;
+  }
+
+  .card__title a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card__title a:hover {
+    color: var(--color-primary);
+  }
+
+  .card__excerpt {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Varianty */
+  .card--featured {
+    border-left: 4px solid var(--color-primary);
+  }
+
+  .card--featured .card__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .card--compact {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .card--compact .card__image-wrapper {
+    width: 80px;
+    height: 80px;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+
+  .card--compact .card__content {
+    padding: 0;
+    gap: var(--space-xs);
+  }
+
+  .card--compact .card__excerpt,
+  .card--compact .card__meta {
+    display: none;
+  }
+
+  /* Container Query – horizontální layout ve širokém kontejneru */
+  @container card (min-width: 400px) {
+    .card:not(.card--compact) {
+      flex-direction: row;
+    }
+
+    .card:not(.card--compact) .card__image-wrapper {
+      width: 40%;
+      max-width: 280px;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .card:not(:has(.card__image-wrapper)) {
+    border-top: 3px solid var(--color-primary);
+    padding-block-start: var(--space-sm);
+  }
+}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\faq.css
+---
+@layer components {
+  .faq {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  .faq__item {
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-sm);
+    overflow: hidden;
+  }
+
+  .faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-md);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    list-style: none;
+    min-height: 44px;
+    transition: background-color 0.2s ease;
+  }
+
+  .faq__question:hover {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    transition: transform 0.2s ease;
+  }
+
+  .faq__item[open] .faq__icon {
+    transform: rotate(180deg);
+  }
+
+  .faq__answer {
+    padding: 0 var(--space-md) var(--space-md);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .faq__answer > * + * {
+    margin-top: var(--space-sm);
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\form.css
+---
+@layer components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 32rem;
+  }
+
+  .form__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .form__label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+  }
+
+  .form__label-required::after {
+    content: " *";
+    color: var(--color-error);
+  }
+
+  .form__input,
+  .form__textarea,
+  .form__select {
+    padding: var(--space-sm) var(--space-m);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    min-height: 44px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form__input:focus,
+  .form__textarea:focus,
+  .form__select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  }
+
+  .form__input:user-invalid,
+  .form__textarea:user-invalid,
+  .form__select:user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .form__input:user-invalid:focus,
+  .form__textarea:user-invalid:focus,
+  .form__select:user-invalid:focus {
+    box-shadow: 0 0 0 3px rgb(239 68 68 / 0.2);
+  }
+
+  .form__error {
+    display: none;
+    font-size: var(--fs-sm);
+    color: var(--color-error);
+  }
+
+  /* Zobrazení chyby při neplatném poli – hint je mezi inputem a error, takže použijeme ~ */
+  .form__input:user-invalid ~ .form__error,
+  .form__textarea:user-invalid ~ .form__error,
+  .form__select:user-invalid ~ .form__error {
+    display: block;
+  }
+
+  /* Checkbox má jinou strukturu – error je za checkbox-group */
+  .form__checkbox-group:has(:user-invalid) ~ .form__error,
+  .form__checkbox-group:has(:user-invalid) + .form__error {
+    display: block;
+  }
+
+  .form__hint {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+  }
+
+  .form__checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .form__checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .form__checkbox-label {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+}
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\header.css
+---
+@layer components {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: var(--space-sm) var(--space-md);
+    min-height: 64px;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-primary);
+    text-decoration: none;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .header__logo:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .header__logo-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  /* Desktop navigace */
+  .header__nav--desktop {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .header__nav--desktop {
+      display: block;
+    }
+  }
+
+  .header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .header__nav-link {
+    display: flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    min-height: 44px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .header__nav-link:hover {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-primary);
+  }
+
+  .header__nav-link--active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-subtle);
+  }
+
+  /* Hamburger – mobilní menu */
+  .header__hamburger {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .header__hamburger {
+      display: none;
+    }
+  }
+
+  .header__hamburger-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text);
+    border-radius: var(--radius-md);
+    list-style: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .header__hamburger-button:hover {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .header__hamburger-button::-webkit-details-marker {
+    display: none;
+  }
+
+  .header__hamburger-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__nav--mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .header__nav--mobile .header__nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xs);
+  }
+
+  .header__nav--mobile .header__nav-link {
+    padding: var(--space-sm) var(--space-m);
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\components\hero.css
+---
+@layer components {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 60dvh;
+    min-height: 60svh;
+    padding: var(--space-xl) var(--space-md);
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-800) 100%);
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .hero__container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  .hero__content {
+    max-width: 640px;
+  }
+
+  .hero__title {
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__subtitle {
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    color: var(--blue-100);
+    margin-bottom: var(--space-lg);
+    max-width: 50ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .hero .button--secondary {
+    --button-text: #ffffff;
+    --button-bg: transparent;
+    --button-bg-hover: rgb(255 255 255 / 0.1);
+    border-color: currentColor;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: var(--space-2xl) var(--space-md);
+      min-height: 70dvh;
+    }
+
+    .hero__title {
+      font-size: var(--fs-4xl);
+    }
+
+    .hero__subtitle {
+      font-size: var(--fs-xl);
+    }
+  }
+
+  /* Varianty */
+  .hero--centered {
+    text-align: center;
+  }
+
+  .hero--centered .hero__content {
+    margin-inline: auto;
+  }
+
+  .hero--centered .hero__actions {
+    justify-content: center;
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\layers\base.css
+---
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-normal);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--fs-4xl);
+  }
+
+  h2 {
+    font-size: var(--fs-3xl);
+  }
+
+  h3 {
+    font-size: var(--fs-2xl);
+  }
+
+  h4 {
+    font-size: var(--fs-xl);
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--link-color-hover);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  img {
+    height: auto;
+    border-radius: var(--radius-md);
+    max-width: 100%;
+  }
+
+  code,
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--color-bg-secondary);
+    padding: 0.125em 0.375em;
+    border-radius: var(--radius-sm);
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    background-color: var(--color-bg-secondary);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    margin-bottom: var(--space-md);
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .section__title {
+    font-size: var(--fs-3xl);
+    font-weight: var(--fw-bold);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-md);
+    container-type: inline-size;
+  }
+
+  .footer {
+    padding: var(--space-md);
+    background-color: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  /* Article page styles */
+  .article {
+    min-height: 60vh;
+  }
+
+  .article__wrapper {
+    max-width: 70ch;
+    margin-inline: auto;
+  }
+
+  .article__header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article__title {
+    font-size: var(--fs-4xl);
+    margin-block: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article__content {
+    color: var(--color-text);
+  }
+
+  .article__content h2 {
+    font-size: var(--fs-2xl);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .article__content h3 {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .article__content p {
+    margin-bottom: var(--space-md);
+    max-width: 65ch;
+  }
+
+  .article__content pre {
+    margin-block: var(--space-lg);
+  }
+
+  .article__content ul,
+  .article__content ol {
+    padding-left: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .article__content ul {
+    list-style: disc;
+  }
+
+  .article__content ol {
+    list-style: decimal;
+  }
+
+  .article__content li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .article__content blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--space-md);
+    margin-left: 0;
+    margin-bottom: var(--space-md);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .article__content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-md);
+  }
+
+  .article__content th,
+  .article__content td {
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .article__content th {
+    background-color: var(--color-bg-secondary);
+    font-weight: var(--fw-bold);
+  }
+
+  .article__content hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-block: var(--space-lg);
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\layers\reset.css
+---
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    hanging-punctuation: first last;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\layers\tokens.css
+---
+@layer tokens {
+  :root {
+    /* Barvy – modrá škála */
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+
+    /* Neutrální škála */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+
+    /* Akcenty */
+    --green-500: #10b981;
+    --amber-500: #f59e0b;
+    --red-500: #ef4444;
+
+    /* Typografie */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Velikosti písma */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.25rem;
+    --fs-2xl: 1.5rem;
+    --fs-3xl: 1.875rem;
+    --fs-4xl: 2.25rem;
+
+    /* Tučnosti */
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-bold: 700;
+
+    /* Mezery – tokeny */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-m: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+
+    /* Zaoblení */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+
+    /* Stíny */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* === Sémantické tokeny – výchozí dark režim === */
+    --color-text: var(--gray-100);
+    --color-text-muted: var(--gray-400);
+    --color-text-inverted: var(--gray-900);
+    --color-bg: var(--gray-900);
+    --color-bg-elevated: var(--gray-800);
+    --color-bg-secondary: var(--gray-800);
+    --color-border: var(--gray-700);
+    --color-primary: var(--blue-400);
+    --color-primary-hover: var(--blue-300);
+    --color-primary-subtle: var(--blue-900);
+    --color-success: var(--green-500);
+    --color-warning: var(--amber-500);
+    --color-error: var(--red-500);
+
+    /* Komponentové tokeny */
+    --button-bg: var(--color-primary);
+    --button-bg-hover: var(--color-primary-hover);
+    --button-text: var(--color-text-inverted);
+    --button-radius: var(--radius-md);
+    --card-bg: var(--color-bg-elevated);
+    --card-border: var(--color-border);
+    --card-radius: var(--radius-lg);
+    --header-bg: var(--color-bg-elevated);
+    --header-border: var(--color-border);
+    --link-color: var(--color-primary);
+    --link-color-hover: var(--color-primary-hover);
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\layers\utilities.css
+---
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  .flow > * + * {
+    margin-block-start: var(--flow-space, var(--space-m));
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .sr-only {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\css\styles.css
+---
+@import url("layers/reset.css") layer(reset);
+@import url("layers/tokens.css") layer(tokens);
+@import url("layers/base.css") layer(base);
+@import url("components/button.css") layer(components);
+@import url("components/card.css") layer(components);
+@import url("components/header.css") layer(components);
+@import url("components/hero.css") layer(components);
+@import url("components/faq.css") layer(components);
+@import url("components/form.css") layer(components);
+@import url("layers/utilities.css") layer(utilities);
+@layer reset, tokens, base, components, utilities;
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\assets\js\main.js
+---
+document.addEventListener('DOMContentLoaded', () => {
+  // ===== Hamburger menu – zavření po kliknutí na odkaz =====
+  const hamburgerDetails = document.querySelector('.header__hamburger');
+  if (hamburgerDetails) {
+    const navLinks = hamburgerDetails.querySelectorAll('.header__nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburgerDetails.removeAttribute('open');
+      });
+    });
+  }
+
+  // ===== Formulář – základní validace a focus na chyby =====
+  const forms = document.querySelectorAll('.form[data-validate]');
+  forms.forEach(form => {
+    form.addEventListener('submit', (event) => {
+      const invalidFields = form.querySelectorAll(':user-invalid');
+      if (invalidFields.length > 0) {
+        event.preventDefault();
+        invalidFields[0].focus();
+      }
+    });
+  });
+});
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\faq.md
+---
+---
+layout: default
+title: FAQ
+description: Často kladené otázky o LaTeXu a projektu TeXplore.
+---
+
+<section class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <h1 id="faq-heading" class="section__title text-center">Často kladené otázky</h1>
+    <div class="faq">
+      {% for item in site.data.faq %}
+        {% include components/FAQItem.html 
+           id=item.id 
+           question=item.question 
+           answer=item.answer %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\Gemfile
+---
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+gem "jekyll-seo-tag"
+gem "jekyll-sitemap"
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\Gemfile.lock
+---
+GEM
+  remote: https://rubygems.org/
+  specs:
+    addressable (2.10.0)
+      public_suffix (>= 2.0.2, < 8.0)
+    base64 (0.3.0)
+    bigdecimal (4.1.3)
+    colorator (1.1.0)
+    concurrent-ruby (1.3.8)
+    csv (3.3.7)
+    em-websocket (0.5.3)
+      eventmachine (>= 0.12.9)
+      http_parser.rb (~> 0)
+    eventmachine (1.2.7)
+    ffi (1.17.4)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-aarch64-linux-musl)
+    ffi (1.17.4-arm-linux-gnu)
+    ffi (1.17.4-arm-linux-musl)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86-linux-gnu)
+    ffi (1.17.4-x86-linux-musl)
+    ffi (1.17.4-x86_64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-musl)
+    forwardable-extended (2.6.0)
+    google-protobuf (4.36.2)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-aarch64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-aarch64-linux-musl)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-arm64-darwin)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86-linux-musl)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86_64-darwin)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86_64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86_64-linux-musl)
+      bigdecimal
+      rake (~> 13.3)
+    http_parser.rb (0.8.1)
+    i18n (1.15.2)
+      concurrent-ruby (~> 1.0)
+    jekyll (4.4.1)
+      addressable (~> 2.4)
+      base64 (~> 0.2)
+      colorator (~> 1.0)
+      csv (~> 3.0)
+      em-websocket (~> 0.5)
+      i18n (~> 1.0)
+      jekyll-sass-converter (>= 2.0, < 4.0)
+      jekyll-watch (~> 2.0)
+      json (~> 2.6)
+      kramdown (~> 2.3, >= 2.3.1)
+      kramdown-parser-gfm (~> 1.0)
+      liquid (~> 4.0)
+      mercenary (~> 0.3, >= 0.3.6)
+      pathutil (~> 0.9)
+      rouge (>= 3.0, < 5.0)
+      safe_yaml (~> 1.0)
+      terminal-table (>= 1.8, < 4.0)
+      webrick (~> 1.7)
+    jekyll-sass-converter (3.1.0)
+      sass-embedded (~> 1.75)
+    jekyll-seo-tag (2.9.1)
+      jekyll (>= 3.8, < 5.0)
+    jekyll-sitemap (1.4.0)
+      jekyll (>= 3.7, < 5.0)
+    jekyll-watch (2.2.1)
+      listen (~> 3.0)
+    json (2.21.2)
+    kramdown (2.6.1)
+      rexml (>= 3.4.4)
+    kramdown-parser-gfm (1.1.0)
+      kramdown (~> 2.0)
+    liquid (4.0.4)
+    listen (3.10.1)
+      logger
+      rb-fsevent (~> 0.10, >= 0.10.3)
+      rb-inotify (~> 0.9, >= 0.9.10)
+    logger (1.7.0)
+    mercenary (0.4.0)
+    pathutil (0.16.2)
+      forwardable-extended (~> 2.6)
+    public_suffix (7.1.0)
+    rake (13.4.2)
+    rb-fsevent (0.11.2)
+    rb-inotify (0.11.1)
+      ffi (~> 1.0)
+    rexml (3.4.4)
+    rouge (4.7.0)
+    safe_yaml (1.0.5)
+    sass-embedded (1.108.2)
+      google-protobuf (~> 4.31)
+      rake (~> 13.3)
+    sass-embedded (1.108.2-aarch64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-aarch64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-aarch64-linux-musl)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-arm-linux-androideabi)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-arm-linux-gnueabihf)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-arm-linux-musleabihf)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-arm64-darwin)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-riscv64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-riscv64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-riscv64-linux-musl)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-x86_64-darwin)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-x86_64-linux-android)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-x86_64-linux-gnu)
+      google-protobuf (~> 4.31)
+    sass-embedded (1.108.2-x86_64-linux-musl)
+      google-protobuf (~> 4.31)
+    terminal-table (3.0.2)
+      unicode-display_width (>= 1.1.1, < 3)
+    unicode-display_width (2.6.0)
+    webrick (1.9.2)
+
+PLATFORMS
+  aarch64-linux-android
+  aarch64-linux-gnu
+  aarch64-linux-musl
+  arm-linux-androideabi
+  arm-linux-gnu
+  arm-linux-gnueabihf
+  arm-linux-musl
+  arm-linux-musleabihf
+  arm64-darwin
+  riscv64-linux-android
+  riscv64-linux-gnu
+  riscv64-linux-musl
+  ruby
+  x86-linux-gnu
+  x86-linux-musl
+  x86_64-darwin
+  x86_64-linux-android
+  x86_64-linux-gnu
+  x86_64-linux-musl
+
+DEPENDENCIES
+  jekyll (~> 4.3)
+  jekyll-seo-tag
+  jekyll-sitemap
+
+CHECKSUMS
+  addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+  base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bundler (4.1.1) sha256=7a76aebebc2e476cbc1e11314200d7fe83c7398d6930f1d048e4d3dd2d0e93e3
+  colorator (1.1.0) sha256=e2f85daf57af47d740db2a32191d1bdfb0f6503a0dfbc8327d0c9154d5ddfc38
+  concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+  csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
+  em-websocket (0.5.3) sha256=f56a92bde4e6cb879256d58ee31f124181f68f8887bd14d53d5d9a292758c6a8
+  eventmachine (1.2.7) sha256=994016e42aa041477ba9cff45cbe50de2047f25dd418eba003e84f0d16560972
+  ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
+  ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
+  ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
+  ffi (1.17.4-arm-linux-gnu) sha256=d6dbddf7cb77bf955411af5f187a65b8cd378cb003c15c05697f5feee1cb1564
+  ffi (1.17.4-arm-linux-musl) sha256=9d4838ded0465bef6e2426935f6bcc93134b6616785a84ffd2a3d82bc3cf6f95
+  ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
+  ffi (1.17.4-x86-linux-gnu) sha256=38e150df5f4ca555e25beca4090823ae09657bceded154e3c52f8631c1ed72cf
+  ffi (1.17.4-x86-linux-musl) sha256=fbeec0fc7c795bcf86f623bb18d31ea1820f7bd580e1703a3d3740d527437809
+  ffi (1.17.4-x86_64-darwin) sha256=aa70390523cf3235096cf64962b709b4cfbd5c082a2cb2ae714eb0fe2ccda496
+  ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
+  ffi (1.17.4-x86_64-linux-musl) sha256=3fdf9888483de005f8ef8d1cf2d3b20d86626af206cbf780f6a6a12439a9c49e
+  forwardable-extended (2.6.0) sha256=1bec948c469bbddfadeb3bd90eb8c85f6e627a412a3e852acfd7eaedbac3ec97
+  google-protobuf (4.36.2) sha256=2f8daff50ae14aad36ab0ccdcf284065fa71d726c444efe114e6db82ffe62494
+  google-protobuf (4.36.2-aarch64-linux-gnu) sha256=c3279ec6eaa59f6ed6276eda2a33cffb4306471183ab79a332e698b8564f5169
+  google-protobuf (4.36.2-aarch64-linux-musl) sha256=0772c9dde1e6dce9a6b44d1d35c28c29adee99d9bd6aff5e21840daeb22161ce
+  google-protobuf (4.36.2-arm64-darwin) sha256=f70d810e6bbab9d8ad9c1d5fd685a21de4c10ad3ad32efb9455e17e5b1286917
+  google-protobuf (4.36.2-x86-linux-gnu) sha256=ffcd06d49bffca24afff18c900dd61a51ea3028d43c47d0d9621d00bf38a5866
+  google-protobuf (4.36.2-x86-linux-musl) sha256=e1afec03babd73c9117cc09d5fc2a98dfef37a414bfd8a4d0ceaac7bd66fc028
+  google-protobuf (4.36.2-x86_64-darwin) sha256=8d1bd2a344f7f589703b202ad2ee4cca8ef731b4ced45782ef92d385967384ba
+  google-protobuf (4.36.2-x86_64-linux-gnu) sha256=d25a820873e423f1d209ae8c672a4a28b019e2429debd0901d26670a0b4e14db
+  google-protobuf (4.36.2-x86_64-linux-musl) sha256=0fa17686c896da96a60a705e56ddc7d4ff56413f52787c655bd4c9fb33ffe14f
+  http_parser.rb (0.8.1) sha256=9ae8df145b39aa5398b2f90090d651c67bd8e2ebfe4507c966579f641e11097a
+  i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
+  jekyll (4.4.1) sha256=4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1
+  jekyll-sass-converter (3.1.0) sha256=83925d84f1d134410c11d0c6643b0093e82e3a3cf127e90757a85294a3862443
+  jekyll-seo-tag (2.9.1) sha256=ed5c757a091048b6ef9109f856f84a29beaeb70f531ba5775a5e92129a28093e
+  jekyll-sitemap (1.4.0) sha256=0de08c5debc185ea5a8f980e1025c7cd3f8e0c35c8b6ef592f15c46235cf4218
+  jekyll-watch (2.2.1) sha256=bc44ed43f5e0a552836245a54dbff3ea7421ecc2856707e8a1ee203a8387a7e1
+  json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
+  kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
+  kramdown-parser-gfm (1.1.0) sha256=fb39745516427d2988543bf01fc4cf0ab1149476382393e0e9c48592f6581729
+  liquid (4.0.4) sha256=4fcfebb1a045e47918388dbb7a0925e7c3893e58d2bd6c3b3c73ec17a2d8fdb3
+  listen (3.10.1) sha256=4c3f32855657f348747da4dd2372ff3790d90a6b1d3e4f21a3706adb2d04783c
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  mercenary (0.4.0) sha256=b25a1e4a59adca88665e08e24acf0af30da5b5d859f7d8f38fba52c28f405138
+  pathutil (0.16.2) sha256=e43b74365631cab4f6d5e4228f812927efc9cb2c71e62976edcb252ee948d589
+  public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  rb-fsevent (0.11.2) sha256=43900b972e7301d6570f64b850a5aa67833ee7d87b458ee92805d56b7318aefe
+  rb-inotify (0.11.1) sha256=a0a700441239b0ff18eb65e3866236cd78613d6b9f78fea1f9ac47a85e47be6e
+  rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
+  rouge (4.7.0) sha256=dba5896715c0325c362e895460a6d350803dbf6427454f49a47500f3193ea739
+  safe_yaml (1.0.5) sha256=a6ac2d64b7eb027bdeeca1851fe7e7af0d668e133e8a88066a0c6f7087d9f848
+  sass-embedded (1.108.2) sha256=d3df2784ab3195aae3c5893a7dabe985d191cae4210868f99774d0f5ae7b97af
+  sass-embedded (1.108.2-aarch64-linux-android) sha256=5abb2547112254f1c89e5f43812a1f1a01fd5e2b2005b46476bb0b9c34a47388
+  sass-embedded (1.108.2-aarch64-linux-gnu) sha256=79372c347ebfef0b80c29511487e80a78950b449538d1c162b2bc09b92967587
+  sass-embedded (1.108.2-aarch64-linux-musl) sha256=e09cd8faf9468ee726bfc225d6fdb1705d12fb4d323039e1b2176f13d318d41f
+  sass-embedded (1.108.2-arm-linux-androideabi) sha256=a8ae928aee0d574c6d3ccf3d8f3f9ffcae073c05b91f147e4030e77030e40124
+  sass-embedded (1.108.2-arm-linux-gnueabihf) sha256=de55d4296132b44399a615dd7b676589bb1c546496683e746ccc3559412ef62e
+  sass-embedded (1.108.2-arm-linux-musleabihf) sha256=3404e087506d9ec30ab417f6f3b7a444d99e781d8b197c7ecfef90769b095cc6
+  sass-embedded (1.108.2-arm64-darwin) sha256=08d38ac71e9b6fcb651efeb40c7a27394357d8a044e19f620712a410f68c2c03
+  sass-embedded (1.108.2-riscv64-linux-android) sha256=051cdf9110f85d75a04fba968793bcab2076eed60774569a8142c553ddf476dd
+  sass-embedded (1.108.2-riscv64-linux-gnu) sha256=4d79a784f1c857af11282d90b2be4aa623f3017b47a8e1b42130c214ee4d7783
+  sass-embedded (1.108.2-riscv64-linux-musl) sha256=571040cbf6c2d0e1cd3680792b7eeac3e58b7027ed0d6f094ed928c762aa00a5
+  sass-embedded (1.108.2-x86_64-darwin) sha256=e1e97527a9392d8368a9e3fbe34822ae0353432eed874d7634a036386364589d
+  sass-embedded (1.108.2-x86_64-linux-android) sha256=758f65a05713354598277b847768f5c0d58e524e03836a1e01ba1cfcd694af63
+  sass-embedded (1.108.2-x86_64-linux-gnu) sha256=797f7128c5cb11e527e390c2a8dbbdee09832e43b754f2c2ce7f691e27fec75d
+  sass-embedded (1.108.2-x86_64-linux-musl) sha256=a0e16d18bd90a63139fe5644a915abb6073a12660e4648754c5a5240dc65444e
+  terminal-table (3.0.2) sha256=f951b6af5f3e00203fb290a669e0a85c5dd5b051b3b023392ccfd67ba5abae91
+  unicode-display_width (2.6.0) sha256=12279874bba6d5e4d2728cef814b19197dbb10d7a7837a869bab65da943b7f5a
+  webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
+
+BUNDLED WITH
+  4.1.1
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\index.md
+---
+---
+layout: default
+title: Úvod
+description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
+permalink: /
+---
+
+{% include components/Hero.html 
+   title="TeXplore – Moderní tutoriály k systému LaTeX" 
+   subtitle="Návod, jak tvořit profesionální dokumenty bez zbytečného formátování. Od základů po pokročilé techniky."
+   cta_text="Prohlédnout tutoriály"
+   cta_url="/tutoriály"
+%}
+
+<section class="section" aria-labelledby="articles-heading">
+  <div class="container">
+    <h2 id="articles-heading" class="section__title">Nejnovější články</h2>
+    <div class="articles-grid">
+      {% assign sorted_articles = site.articles | sort: 'date' | reverse %}
+      {% for article in sorted_articles limit: 6 %}
+        {% include components/ContentCard.html 
+           title=article.title 
+           excerpt=article.excerpt 
+           category=article.category 
+           image=article.image 
+           url=article.url 
+           date=article.date 
+           author=article.author %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\o-projektu.md
+---
+---
+layout: default
+title: O projektu
+description: Informace o projektu TeXplore a kontakt na autora.
+---
+
+{% include components/Hero.html 
+   title="O projektu TeXplore" 
+   subtitle="Studentský projekt zaměřený na typografický systém LaTeX."
+   variant="centered"
+%}
+
+<section class="section" aria-labelledby="about-heading">
+  <div class="container flow">
+    <h2 id="about-heading" class="section__title">Proč TeXplore?</h2>
+    <p>Projekt vznikl jako moderní převzetí původního webu postaveného ve Webnode. Cílem bylo naučit se psát web ručně, bez vizuálního editoru, s důrazem na sémantické HTML, přístupnost a moderní CSS.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="contact-heading" style="background-color: var(--color-bg-secondary);">
+  <div class="container">
+    <h2 id="contact-heading" class="section__title">Kontaktujte mě</h2>
+
+    <form class="form" data-validate action="#" method="post" novalidate>
+      <div class="form__group">
+        <label class="form__label form__label-required" for="contact-name">Jméno</label>
+        <input 
+          class="form__input" 
+          type="text" 
+          id="contact-name" 
+          name="name" 
+          required 
+          minlength="2"
+          autocomplete="name"
+          aria-describedby="name-hint"
+          aria-errormessage="name-error"
+        >
+        <span id="name-hint" class="form__hint">Zadejte své skutečné jméno, pod kterým vás lze oslovit.</span>
+        <span id="name-error" class="form__error">Zadejte své jméno (minimálně 2 znaky)</span>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label form__label-required" for="contact-email">E-mail</label>
+        <input 
+          class="form__input" 
+          type="email" 
+          id="contact-email" 
+          name="email" 
+          required
+          autocomplete="email"
+          aria-describedby="email-hint"
+          aria-errormessage="email-error"
+        >
+        <span id="email-hint" class="form__hint">E-mailová adresa slouží výhradně pro odpověď na váš dotaz.</span>
+        <span id="email-error" class="form__error">Zadejte platnou e-mailovou adresu</span>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="contact-subject">Předmět</label>
+        <input 
+          class="form__input" 
+          type="text" 
+          id="contact-subject" 
+          name="subject"
+          autocomplete="off"
+          aria-describedby="subject-hint"
+        >
+        <span id="subject-hint" class="form__hint">Nepovinné. Stručně uveďte téma zprávy.</span>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label form__label-required" for="contact-message">Zpráva</label>
+        <textarea 
+          class="form__textarea" 
+          id="contact-message" 
+          name="message" 
+          rows="5" 
+          required
+          minlength="10"
+          aria-describedby="message-hint"
+          aria-errormessage="message-error"
+        ></textarea>
+        <span id="message-hint" class="form__hint">Popište váš dotaz nebo připomínku. Minimálně 10 znaků.</span>
+        <span id="message-error" class="form__error">Zpráva musí obsahovat alespoň 10 znaků</span>
+      </div>
+
+      <div class="form__group">
+        <div class="form__checkbox-group">
+          <input 
+            class="form__checkbox" 
+            type="checkbox" 
+            id="contact-consent" 
+            name="consent" 
+            required
+            aria-describedby="consent-hint"
+            aria-errormessage="consent-error"
+          >
+          <label class="form__checkbox-label" for="contact-consent">
+            Souhlasím se zpracováním osobních údajů za účelem odpovědi na dotaz.
+          </label>
+        </div>
+        <span id="consent-hint" class="form__hint">Bez souhlasu není možné odeslat zprávu.</span>
+        <span id="consent-error" class="form__error">Pro odeslání formuláře je nutný souhlas se zpracováním údajů.</span>
+      </div>
+
+      <div class="form__actions">
+        <button type="submit" class="button">Odeslat zprávu</button>
+        <span class="form__hint">Tento formulář slouží jako ukázka přístupnosti. Vzhledem ke statickému charakteru webu data nejsou odesílána na server.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\tutoriály.md
+---
+---
+layout: default
+title: Tutoriály
+description: Všechny tutoriály a návody k LaTeXu na jednom místě.
+---
+
+{% include components/Hero.html 
+   title="Tutoriály k LaTeXu" 
+   subtitle="Od instalace po pokročilé techniky. Postupně se naučíte vše potřebné."
+   variant="centered"
+%}
+
+<section class="section" aria-labelledby="tutorials-heading">
+  <div class="container">
+    <h2 id="tutorials-heading" class="section__title">Seznam tutoriálů</h2>
+    <div class="articles-grid">
+      {% for article in site.articles %}
+        {% if article.tags contains "tutoriály" %}
+          {% include components/ContentCard.html 
+             title=article.title 
+             excerpt=article.excerpt 
+             category=article.category 
+             image=article.image 
+             url=article.url 
+             date=article.date 
+             author=article.author %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\texplore\ukázky.md
+---
+---
+layout: default
+title: Ukázky
+description: Ukázkové LaTeX projekty, šablony a dokumenty.
+---
+
+{% include components/Hero.html 
+   title="Ukázky LaTeX dokumentů" 
+   subtitle="Inspirujte se připravenými šablonami a ukázkovými projekty."
+   variant="centered"
+%}
+
+<section class="section" aria-labelledby="examples-heading">
+  <div class="container">
+    <h2 id="examples-heading" class="section__title">Ukázkové projekty</h2>
+    <div class="articles-grid">
+      {% for article in site.articles %}
+        {% if article.tags contains "ukázky" %}
+          {% include components/ContentCard.html 
+             title=article.title 
+             excerpt=article.excerpt 
+             category=article.category 
+             image=article.image 
+             url=article.url 
+             date=article.date 
+             author=article.author %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+---
+
+Soubor: C:\Users\alibi\TNPW1\TPW-pseudoprompt.txt
+---
+1. Zadání projektu
+Název projektu
+
+Komponentový SSG Web
+Cíl projektu
+
+Cílem projektu je ověřit schopnost studenta samostatně navrhnout a implementovat moderní webové rozhraní na základě požadavků zadavatele s důrazem na komponentový přístup.
+
+Student prokáže praktickou znalost standardních postupů vývoje webu: tvorbu sémantického HTML5 kódu, responzivní design (Mobile-First), organizaci stylů pomocí CSS tokenů, kaskádových vrstev (@layer) a BEM metodiky.
+
+Součástí cíle je také ověření základní schopnosti práce se Static Site Generatorem (SSG), a to konkrétně skládání stránek ze znovupoužitelných komponent a propojování šablon se strukturovanými JSON daty.
+
+Požadavky na vypracování
+Zadání a popis úlohy
+
+Každý student si volí vlastní téma statického webu zaměřeného na prezentaci strukturovaného obsahu (např. odborný magazín, dokumentační wiki, vzdělávací portál, katalog kurzů apod.).
+
+Projekt bude zpracován v prostředí zvoleného SSG nástroje a bude respektovat níže uvedené požadavky na strukturu, responzivitu, přístupnost a architekturu kódu.
+
+Součástí projektu je i dokumentace (šablona .docx soubor přiložený zvlášť)
+
+Technologické vymezení
+Obecná pravidla pro výběr technologií
+
+Co obecně NELZE: Výsledný projekt nesmí být koncipován jako Single Page Application (SPA), kde se veškerý obsah generuje až na klientovi přes JavaScript, ani jako aplikace vyžadující pro svůj chod serverový runtime (SSR – Server-Side Rendering). Výstupem projektu musí být vždy předgenerovaný statický web (Static Site Generation / SSG nebo Multi-Page HTML).
+
+Co obecně LZE: Libovolný nástroj, šablonovací systém nebo SSG generátor (např. Astro, Eleventy, Hugo, Vite MPA, Jekyll), který dokáže vygenerovat čisté, sémantické a přístupné statické HTML/CSS stránky skládané z komponent.
+
+Neuvedené technologie: Pokud student plánuje použít jakoukoliv jinou technologii, framework nebo build tool, který není výslovně uveden v seznamu doporučených ani zakázaných technologií, je povinností studenta tuto volbu předem konzultovat s vyučujícím. Požadavky na projekt mohou být v takovém případě individuálně upraveny tak, aby odpovídaly zvolenému nástroji, ale zároveň plně zachovaly hlavní cíl projektu.
+VARIANTA A: Standardní Tech-Stack (Doporučená)
+
+Tato varianta staví na moderních nativních webových standardech a čistém zápisu stylů.
+Doporučené technologie
+
+    Framework / SSG: Astro (případně Eleventy, Hugo, Vite MPA).
+    Jazyky & Styly: HTML5, CSS3, moderní Vanilla JavaScript (ES6+). 
+    CSS nástroje: Native CSS Variables (:root), Native CSS Layers (@layer), Native Container Queries (@container).
+    Data: Lokální JSON soubory pro strukturovaný obsah. 
+
+Zakázané technologie pro Variantu A
+
+    CSS Frameworky: Tailwind CSS, Bootstrap, Bulma atd. (cílem je ověřit psaní vlastního CSS, BEM a CSS vrstev). 
+    Klientské JS Frameworky jako SPA: React, Vue, Svelte jako primární rendering engine. 
+    CSS Preprocesory: Sass, SCSS, Less. 
+
+Požadavky na projekt (Varianta A)
+
+    Komponenty a variabilita: Vytvoření minimálně 5 samostatných, opakovaně použitelných UI komponent s využitím modifikátorů (např. karta obsahu, tlačítko, hero banner, akordeon, navigace). 
+    Datová vrstva: Načítání dynamického obsahu ze strukturovaného .json souboru do komponent přes props / šablonovací logiku.
+    CSS Architektura:
+        Využití kaskádových vrstev (@layer reset, tokens, base, components, utilities;).
+        Definice CSS proměnných / Design Tokens v :root pro barvy, typografii a mezery.
+        Důsledné dodržení BEM metodiky pro pojmenování tříd.
+    Layout a Responzivita:
+        Mobilní navigace (rozbalovací/hamburger). 
+        Využití CSS Flexboxu a CSS Gridu pro rozvržení stránek.
+        Aplikace CSS Container Queries (@container) alespoň u jedné hlavní komponenty.
+    Kvalita a Přístupnost:
+        Sémantický HTML5 kód (<main>, <article>, <header>, <nav>, <details>).
+        Dodržení přístupnosti (viditelný :focus-visible, kontrast barev, atributy alt a ARIA).
+        Kód bez kritických chyb ve W3C validátorech.
+
+(pravidla pro variantu B nesdílím, protože po tobě budu chtít jenom variantu A)
+
+Validace na W3C je nutná, ale nekontroluje sémantiku, proto by dokument složený výhradně z <div> komponent prošel, i když je to špatně.
+Text odkazů musí dávat smysl i bez kontextu, protože uživatel čtečky si mnohdy nechává přečíst jen seznam odkazů na stránce.
+Používat selektory tříd pro komponenty, ne selektory ID. Minimální konstrast pro běžný text je 4,5:1, velký text a netextovým prvkům stačí 3:1
+Barvy by se měly zadávat jako tokeny na kořenovém prvku :root, --color-primary, --color-error, etc. etc.
+
+Změna hodnot tokenů pro dark mode. (Pokud chceme styly přepínat, nedáváme ligtmode a darkmode do jiných stylesheetů, jenom nastavíme druhou variantu tokenů, nastavíme @media (prefers-color-scheme:) a tak dále)
+
+použití tokenů mezer --space-2xs: 0.25rem až --space-2xl: 3rem. calc() umí s tokeny volající se přes var() počítat, lzou tedy odvodit varianty tokenů
+
+globální token nese surovou hodnotu, --blue-600: #2563eb
+sémantický token nese význam, odkazuje na globální token, --color-action: var(--blue-600)
+komponentový token nese použití, odkazuje na sémantický, --button-bg: var(--color-action)
+
+Pro projekt stačí 6 až 8 barev tokenů (barvy si případně vyberu sám, jen připrav tokeny), 5stupňová škála mezer, 4 velikosti písma (nadpisy, texty), 2 tučnosti, 2 parametry zaoblení, 2 stíny
+
+Tokeny se přidávají jen pro hodnoty opakující se 3x a více.
+
+prvek <form> sdružuje pole, která se odesílají společně, atribut action říká kam, method jak. i když ve statickém projektu formulář neodesíláme na server, tak formulář používáme jako zkoušku pro studenty)
+
+Nepoužívat prvek reset. Používat button nežli input. Text pojmenovává akci "zavřít okno" je lepší než jenom "zavřít" a to je lepší než například pouze "OK". Nezakazujte tlačítko odeslat, místo toho po nesprávném odeslání upozorněte uživatele na chyby. Přesunte se na chyby skrz zaměření. :focus-visible alespoň 2px, Cílová plocha musí mít alespoˇ24x24px, ale při nejlepším 44x44px
+
+:invalid vždy nahraďte :user-invalid. formulář postavený na <div> se nikdy nestane zcela přístupným, používejte prvku k formulářům určené.
+
+Stránku musíme stylizovat i pro mobily, tam místo 100vh používáme 100svh nebo 100dvh.
+
+Obrázky se dávají do wrapperů. Pět zásad designu: kontrast, zarovnání, blízkost, rytmus, opakování.
+
+Definovat mřížku s pomocí grid-template-columns a grid-template-rows, repeat(auto-fit, minmax()) vytvoří responzivní kolekci bez dotazu na médium
+
+Pořadí vrstev reset < (tokens) < base < components < utilities < themes
+utility jsou až za komonentami, utilita, kterou by komponenta přebila, je k ničemu
+pořadí vrstev určuje jediná řádka na začátku stylopisu, která pořadí určuje
+!important pořadá převrací, !important z první vrstvy přebije i !important z vrstvy poslední
+V projektu tedy !important nepoužíváme
+
+Každý vrstva dostane vlastní soubor, stylopis je pouze skládá
+@layer reset, tokens, base, components, utilities;
+@import url("layers/reset.css") layer(reset);
+@import url("layers/tokens.css") layer(tokens);
+@import url("layers/base.css") layer(base);
+@import url("components/card.css") layer(components);
+@import url("components/button.css") layer(components);
+@import url("layers/utilites.css") layer(utilities);
+
+Pojmenovávání tříd podle BEM
+block__element--modifier
+4 pravidla: element se nezanořuje, modifikátor se používá spolu s blokem/elementem ne místo něj, kde je element tam je nová komponenta, stav není modifikátor
+
+responzivita
+systém definuje hranice
+layout reaguje na šířku
+komponenta přizpůsobuje své části
+obsah může mít různé varianty (zkrácený text, menší obrázek, alternativní video, etc.)
+
+přístup mobile first
+zapsat hodnotu přímo s komentářem odkazujícím na token, pro projekt této velikosti dostačující, případně úplně vynechat a nahradit za minmax() s auto-fit	, clamp() nebo dotaz na kontejner
+
+hodnota tokenu lze měnit
+:root { --space-m: 2rem; }
+@media (min-width: 48rem) {
+	:root { --space-m: 4rem; }
+}
+
+Nejlepší breakpoint je ten, co jsme nemuseli napsat a nahradili jej za minmax(), clamp() a nebo @container
+
+Na webu mají být interaktivní prvky, menu, formulář, tlačítka nebo komponenty které mění vzhled podle akcí uživatele. HTML poskytuje stav, CSS vzhled a JS dynamické reakce
+
+Události se dělí na uživatelské (click, input, keydown) a sysémové (DOMContentLoaded, scroll, resize)
+
+Kvůli zákazu SPA se vždy ptáme takto: zvládne to HTML samo? Pokud ne, přidáme CSS, pokud ne, teprve šaháme po JS a i tam se ujišťujeme, zda danou funkci stránka vlastně potřebuje, tvoříme statický web u kterého nám jde o čitelnost a uživatelskou příjemnost
+
+<details> a <summary> jsou využitelné HTML prvky. checkbox zvládá rozbalitelné hamburger menu. CSS může reagovat na stav :checked i bez zásahu JS.
+
+<dialog> je dalším interaktivním HTML prvkem, metoda showModal() otevře dialog jako modální, modální okno nestavíme z <div>ů!
+
+vždy dávat vizuální zpětnou vazvu; kombinovat HTML stav a CSS pseudoselektory pro jednoduché selektory; JS použít tam, kde je vyžadována dynamická změna obsahu; strukturovat kód komponentně
+
+<details>, <dialog> a nebo :has() umí víc, než si myslíte a nahradí značnou část kódu.
+
+---
