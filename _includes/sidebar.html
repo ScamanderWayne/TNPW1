@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <h2><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h2>
+  <nav>
+    <h3>Projekty</h3>
+    <ul>
+      {% for project in site.data.projects %}
+      <li>
+        <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+        {% if project.description %}
+        <p class="project-desc">{{ project.description }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</aside>

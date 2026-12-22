@@ -2,7 +2,7 @@
 title: TeXplore
 description: Moderní tutoriály k LaTeXu a tvorbě dokumentů.
 author: Libor Halík
-baseurl: "/TNPW1"
+baseurl: "/TNPW1/texplore"
 url: "https://scamanderwayne.github.io"
 permalink: /:title/
 

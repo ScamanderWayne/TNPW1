@@ -1,7 +1,8 @@
+---
 title: "FIM Kvíz"
 description: "Kvízové otázky pro předměty UHK FIM"
-baseurl: ""
-url: ""
+baseurl: "/TNPW1/kvizy"
+url: "https://scamanderwayne.github.io"
 
 collections:
   questions:

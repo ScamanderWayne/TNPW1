@@ -1,8 +1,8 @@
-name: Deploy TeXplore to GitHub Pages
+name: Deploy TNPW1 monorepo
 
 on:
   push:
-    branches: ["main"]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -26,18 +26,48 @@ jobs:
         with:
           ruby-version: '3.2'
           bundler-cache: true
-          working-directory: ./texplore
 
-      - name: Build Jekyll
+      - name: Build texplore
         run: |
           cd texplore
+          bundle config set --local path "$GITHUB_WORKSPACE/vendor/bundle"
           bundle install
-          bundle exec jekyll build --baseurl "${{ github.event.repository.name }}"
+          bundle exec jekyll build --config _config.yml
+        env:
+          JEKYLL_ENV: production
+
+      - name: Build kvizy
+        run: |
+          cd kvizy
+          bundle config set --local path "$GITHUB_WORKSPACE/vendor/bundle"
+          bundle install
+          bundle exec jekyll build --config _config.yml
+        env:
+          JEKYLL_ENV: production
+
+      - name: Build main site
+        run: |
+          bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Merge sub-sites
+        run: |
+          mkdir -p _site/texplore
+          mkdir -p _site/kvizy
+          cp -r texplore/_site/* _site/texplore/
+          cp -r kvizy/_site/* _site/kvizy/
+          echo "=== Výsledná struktura _site ==="
+          ls -la _site/
+          echo "=== texplore ==="
+          ls -la _site/texplore/ | head -20
+          echo "=== kvizy ==="
+          ls -la _site/kvizy/ | head -20
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: texplore/_site/
+          path: _site
 
   deploy:
     environment:

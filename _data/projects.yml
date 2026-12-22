@@ -1,0 +1,9 @@
+- name: texplore
+  title: "TeXplore"
+  description: "Moderní tutoriály k LaTeXu"
+  url: /texplore/
+
+- name: kvizy
+  title: "FIM Kvíz"
+  description: "Kvízové otázky pro předměty UHK FIM"
+  url: /kvizy/

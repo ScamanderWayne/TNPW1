@@ -1,0 +1,7 @@
+title: "TNPW1"
+description: "Hlavní stránka školních projektů"
+baseurl: "/TNPW1"
+url: "https://scamanderwayne.github.io"
+
+plugins:
+  - jekyll-sitemap
